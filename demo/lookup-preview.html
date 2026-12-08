@@ -389,8 +389,8 @@ const retroProgression=[
 ];
 const noteHz=n=>440*Math.pow(2,(n-69)/12);
 function createRetroScore(){
- retroBus=audio.createGain();retroBus.gain.value=.9;
- const tone=audio.createBiquadFilter();tone.type="lowpass";tone.frequency.value=1900;tone.Q.value=.12;
+ retroBus=audio.createGain();retroBus.gain.value=1.15;
+ const tone=audio.createBiquadFilter();tone.type="lowpass";tone.frequency.value=2900;tone.Q.value=.12;
  retroBus.connect(tone);const dry=audio.createGain();dry.gain.value=.83;tone.connect(dry);dry.connect(audioGain);
  // A short, soft stereo chorus/echo, no continuous modulation on the bass.
  for(const [time,level,pan] of [[.023,.19,-.65],[.037,.19,.65],[.46,.14,-.45],[.69,.09,.45]]){
@@ -401,19 +401,19 @@ function createRetroScore(){
  const room=audio.createConvolver(),len=Math.floor(audio.sampleRate*2.9),impulse=audio.createBuffer(2,len,audio.sampleRate);
  for(let ch=0;ch<2;ch++){const data=impulse.getChannelData(ch);let seed=7723+ch*109987;for(let i=0;i<len;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/4294967296*2-1)*Math.pow(1-i/len,3.3)*Math.min(1,i/(audio.sampleRate*.015));}}
  room.buffer=impulse;const wet=audio.createGain();wet.gain.value=.48;tone.connect(room);room.connect(wet);wet.connect(audioGain);
- retroWave=audio.createPeriodicWave(new Float32Array(9),new Float32Array([0,1,.24,.19,.08,.06,.025,.02,.008]));
+ retroWave=audio.createPeriodicWave(new Float32Array(9),new Float32Array([0,1,.47,.27,.19,.13,.10,.07,.045]));
  retroNext=audio.currentTime+.1;
 }
 function retroVoice(midi,t,level,attack,hold,release,key=false){
  const env=audio.createGain(),f=audio.createBiquadFilter();
- f.type="lowpass";f.Q.value=.12;f.frequency.value=key?2600:1450;
+ f.type="lowpass";f.Q.value=.12;f.frequency.setValueAtTime(key?3300:1250,t);if(key)f.frequency.exponentialRampToValueAtTime(720,t+.52);
  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(level,t+attack);
  env.gain.setValueAtTime(level*.8,t+attack+hold);env.gain.linearRampToValueAtTime(0,t+attack+hold+release);
  f.connect(env);env.connect(retroBus);
  const oscs=[];
- for(const [detune,amount] of key?[[0,1]]:[[-6,.54],[5,.46]]){
+ for(const [detune,amount] of key?[[-5,.57],[6,.43]]:[[-9,.54],[8,.46]]){
   const osc=audio.createOscillator(),g=audio.createGain();
-  if(key)osc.type="triangle";else osc.setPeriodicWave(retroWave);
+  if(key)osc.type="sawtooth";else osc.setPeriodicWave(retroWave);
   osc.frequency.value=noteHz(midi);osc.detune.value=detune;g.gain.value=amount;osc.connect(g);g.connect(f);osc.start(t);osc.stop(t+attack+hold+release+.05);oscs.push([osc,g]);
  }
  oscs[0][0].onended=()=>{for(const [o,g] of oscs){o.disconnect();g.disconnect();}f.disconnect();env.disconnect();};
@@ -424,11 +424,12 @@ function scheduleRetroScore(){
  if(retroNext<now-.25)retroNext=now+.05;
  if(retroNext>now+.4)return;
  const t=Math.max(now+.025,retroNext),chord=retroProgression[retroIndex%retroProgression.length],section=retroIndex++;
- chord.pad.forEach((n,i)=>retroVoice(n,t+i*.07,[.13,.085,.075,.065,.055][i],1.4,3.6,3.4));
- // Sparse original keyboard motif, alternating phrasing instead of an incessant arpeggio.
- const order=section%2===0?[0,2,1,3]:[1,3,2];
- const offsets=section%2===0?[.95,2.1,3.45,4.75]:[.85,2.65,4.4];
- order.forEach((n,i)=>retroVoice(chord.keys[n],t+offsets[i],.085,.045,.27,1.85,true));
+ chord.pad.forEach((n,i)=>retroVoice(n,t+i*.05,[.075,.055,.04,.035,.025][i],.85,3.4,2.7));
+ // Distinct, gently repeating analogue keyboard sequence with melodic variations.
+ const pattern=section%2===0?[0,2,1,3,2,1,0,2,3,1,2,0]:[1,3,2,0,1,2,3,2,1,0,2,1];
+ const step=6.4/pattern.length;
+ pattern.forEach((n,i)=>retroVoice(chord.keys[n]-12,t+.035+i*step,i%4===0?.19:.125,.025,.17,.66,true));
+ if(section%2===1)retroVoice(chord.keys[3],t+3.2,.085,.35,.7,2.2);
  retroNext=t+6.4;
 }
 
@@ -444,13 +445,15 @@ async function toggleSound(force){
  }
  if(audio.state!=="running")await audio.resume();
  soundOn=next;const t=audio.currentTime;
- audioGain.gain.cancelScheduledValues(t);audioGain.gain.setTargetAtTime(soundOn?.065:0,t,.35);
- for(const id of ["sound-toggle","intro-audio"]){$(id).textContent="Sound: "+(soundOn?"on":"off");$(id).setAttribute("aria-pressed",String(soundOn));}
+ audioGain.gain.cancelScheduledValues(t);audioGain.gain.setTargetAtTime(soundOn?(soundtrack==="retro"?.085:.065):0,t,.35);
+ if(soundOn&&soundtrack==="retro")scheduleRetroScore();
+ for(const id of ["sound-toggle","intro-audio"]){$(id).textContent=(soundtrack==="retro"?"Retro":"Celestial")+": "+(soundOn?"on":"off");$(id).setAttribute("aria-pressed",String(soundOn));}
  }catch{soundOn=false;for(const id of ["sound-toggle","intro-audio"]){$(id).textContent="Sound unavailable";$(id).setAttribute("aria-pressed","false");}}
  finally{audioBusy=false;}
 }
 $("sound-toggle").onclick=()=>toggleSound();
 $("intro-audio").onclick=()=>toggleSound();
+for(const id of ["sound-toggle","intro-audio"])$(id).textContent=(soundtrack==="retro"?"Retro":"Celestial")+": on";
 function discoveryChime(){
  if(!soundOn||!audio||audio.state!=="running")return;
  const t=audio.currentTime;
