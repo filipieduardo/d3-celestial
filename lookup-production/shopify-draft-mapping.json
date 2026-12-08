@@ -1,0 +1,19 @@
+{
+  "shop": "lookupgift.com",
+  "enabled": false,
+  "variants": {
+    "65523472925049": {
+      "package": "single",
+      "name": "A Star for You"
+    },
+    "65523472957817": {
+      "package": "constellation",
+      "name": "Written in the Stars"
+    },
+    "65523473023353": {
+      "package": "twin",
+      "name": "Together in the Sky"
+    }
+  },
+  "notes": "Verified draft variant IDs. Proposed package mapping only; prices, product titles, inventory and checkout unchanged. Enable only after stock reservations and private delivery pass staging QA."
+}
