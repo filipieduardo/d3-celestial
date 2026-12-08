@@ -35,11 +35,11 @@ header{position:fixed;inset:max(25px,env(safe-area-inset-top)) 18px auto;text-al
 <body>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
 <header><div class="brand">LOOK UP!</div><div id="sky-mode">VIRTUAL SKY</div></header>
-<button id="target" aria-label="Open star details"><span>Your star</span></button><button id="constellation-hit" aria-label="Reveal Aries">ARIES ♈</button>
+<button id="target" aria-label="Open star details"><span>Aurora</span></button><button id="constellation-hit" aria-label="Reveal Aries">ARIES ♈</button>
 <div id="intro"><div class="introinner"><div class="eyebrow">A little light, just for you</div><h1>There's something<br>up there for you.</h1><p>Discover your star, and the constellation that holds it.</p><button class="primary" id="start">Find My Star</button><button id="virtual">Explore without location</button><p class="muted">Private location processing on your device. Public demonstration.</p></div></div>
 <div id="compass" hidden></div><div id="reticle" hidden></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="false">Phone view: off</button><button id="sound-toggle" aria-pressed="false">Sound: off</button></div>
 <div id="hud" hidden><div id="direction">↑</div><p id="guidance"></p><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>Explore Aries ♈</button><button id="near" hidden>Closer to my star</button><button id="live" hidden>Search the real sky</button><button id="virtual-search" hidden>Search virtually</button></div><small>Virtual zoom is artistic · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
-<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>A star in Aries</h2><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><div id="fact"><div class="eyebrow">Did you know?</div><p>This star belongs to spectral class K, with an orange hue. Its colour is a clue to its surface temperature.</p><small><a href="https://exopla.net/star-names/database/naked-eye-catalog/" target="_blank" rel="noopener noreferrer">Star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · stellar colours</a></small></div><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share public link</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>Symbolic dedication preview. The glow is artistic, not an increase in the star’s actual brightness.</p></section>
+<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>Aurora</h2><p class="muted">Your dedicated star in Aries · fictional demonstration name</p><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><div id="fact"><div class="eyebrow">Did you know?</div><p>This star belongs to spectral class K, with an orange hue. Its colour is a clue to its surface temperature.</p><small><a href="https://exopla.net/star-names/database/naked-eye-catalog/" target="_blank" rel="noopener noreferrer">Star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · stellar colours</a></small></div><div class="eyebrow" style="margin-top:18px">Want to show someone your star?</div><p>Share your gift with the people you love. Your personal gift message stays private.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>Symbolic dedication preview. The glow is artistic, not an increase in the star’s actual brightness.</p></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("sky"),ctx=canvas.getContext("2d");
@@ -47,7 +47,7 @@ const R=Math.PI/180,D=180/Math.PI,target=[50.084835,29.048458],centre=[39.5,24.5
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+180)%360+360)%360-180;
 let stars=[],lines=[],names=[],ready=false,mode="intro",started=false,locationData=null,motion=null,motionTime=0,alphaOffset=null,lastAbsolute=false;
 let view={az:0,alt:15,fov:65},from={...view},goal={...view},transition=0,art=0,artFrom=0,artGoal=0;
-let found=false,alignedSince=0,searchNotice="",lastUi=0;
+let found=false,alignedSince=0,searchNotice="",lastUi=0,openDetailsAfterZoom=false;
 let virtualAnchor=null,manualRoll=0,lastBasis=null,motionAllowed=false;
 let W=0,H=0,lastClock=0,scene=[],lineScene=[],nameScene=[],targetVec=null,frame=0;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -121,6 +121,7 @@ function isSearch(){return mode==="live"||mode==="hunt";}
 function setMode(next){
  const prior=mode;
  if((next==="wide"||next==="near")&&!found)return;
+ openDetailsAfterZoom=next==="near";
  if(next!==prior&&(next==="near"||next==="wide"))zoomSound(next==="near");
  if(next==="live"||next==="hunt"){
    if(next==="live"&&!lastAbsolute&&alphaOffset===null){motion=null;motionTime=0;}
@@ -208,7 +209,7 @@ const PUBLIC_DEMO_URL=new URL("./lookup-public-demo.html",location.href).href;
 const INSTAGRAM_HANDLE=""; // Set only when the official handle is confirmed.
 let storyFile=null,storyUrl=null,storyBusy=false;
 async function sharePublicLink(){
- const data={title:"A gift written in the stars",text:"I received a star in the sky! Discover a symbolic star gift with LOOK UP!",url:PUBLIC_DEMO_URL};
+ const data={title:"Aurora · A gift written in the stars",text:"I received a star in the sky named Aurora! Discover my star with LOOK UP!",url:PUBLIC_DEMO_URL};
  try{
  if(navigator.share){await navigator.share(data);return;}
  if(navigator.clipboard){await navigator.clipboard.writeText(PUBLIC_DEMO_URL);$("share-status").textContent="Public demo link copied.";return;}
@@ -234,15 +235,15 @@ function makeStory(){
  textAt(c,"L O O K  U P !",540,170,38,"#e4c891");
  textAt(c,"I received a star",540,1390,75,"#f7ead2","Georgia");
  textAt(c,"in the sky.",540,1474,75,"#f7ead2","Georgia");
- textAt(c,"ARIES  ·  HIP 15549",540,1565,34,"#dec695");
- textAt(c,"A real star. A symbolic dedication.",540,1635,31,"#c9d2e4");
+ textAt(c,"AURORA  ·  ARIES",540,1565,34,"#dec695");
+ textAt(c,"HIP 15549 · A symbolic dedication",540,1635,31,"#c9d2e4");
  textAt(c,INSTAGRAM_HANDLE||"LOOKUPGIFT.COM",540,1740,32,"#dec695");
  textAt(c,"Public demonstration",540,1800,24,"#a7afbf");
  out.toBlob(blob=>{
    storyBusy=false;if(!blob){$("share-status").textContent="Could not create image.";return;}
    if(storyUrl)URL.revokeObjectURL(storyUrl);
    storyUrl=URL.createObjectURL(blob);storyFile=new File([blob],"look-up-star-story.png",{type:"image/png"});
-   $("story-preview").src=storyUrl;$("story-save").href=storyUrl;$("story-panel").hidden=false;$("share-status").textContent="Your public story image is ready. No private message included.";
+   $("story-preview").src=storyUrl;$("story-save").href=storyUrl;$("story-panel").hidden=false;$("share-status").textContent="Your story is ready. It includes the dedicated name but no private message.";
  }, "image/png");
 }
 $("story").onclick=makeStory;
@@ -265,7 +266,7 @@ window.addEventListener("resize",resize);resize();
 function render(now){
  frame=requestAnimationFrame(render);if(!W||!H)return;
  if(Date.now()-lastClock>2000&&ready)refreshScene();
- if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1)transition=0}
+ if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1){transition=0;if(openDetailsAfterZoom&&mode==="near"){openDetailsAfterZoom=false;$("sheet").hidden=false;}}}
  const physical=freshMotion();
  let sensor=isSearch()&&physical&&!pan;
  if(sensor&&mode==="hunt"&&!virtualAnchor)virtualAnchor={origin:physical,destination:frameFor(view.az,view.alt,manualRoll)};
@@ -361,7 +362,7 @@ function render(now){
      $("status").textContent="You found Aries! Tap the constellation or move closer to your star.";
    }
  }else{
-   $("status").textContent=mode==="wide"?"Aries · an artistic constellation illustration.":"Tap your star to discover its details.";
+   $("status").textContent=mode==="wide"?"Aries · an artistic constellation illustration.":"Discover Aurora · tap your star to reopen its details.";
  }
  }
 }
