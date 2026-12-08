@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><title>LOOK UP! — Sky experience preview</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>LOOK UP! — Sky experience preview</title>
 <!-- Astronomical datasets from D3-Celestial; inside-sphere perspective renderer. -->
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#050711;color:#f7eedf}*{box-sizing:border-box}body{margin:0;overflow:hidden}
@@ -171,12 +171,14 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 <div id="bottom-gradient" hidden aria-hidden="true"></div><div id="compass" hidden></div><div id="reticle" hidden><div id="direction" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5 L39 38 L24 29 L9 38 Z" fill="#e5ca94" stroke="#f8e4bc" stroke-width=".8" stroke-linejoin="round"/></svg></div><p id="guidance"></p></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="true">Phone view: on</button><button id="sound-toggle" aria-pressed="true">Sound: on</button><button id="align-phone" hidden>Align with phone</button></div>
 <div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Explore beyond the horizon</button></div><small>Sky atlas · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a><span id="art-credit" hidden> · <a href="#" target="_blank" rel="noopener">Johan Meuris / Stellarium</a> · <a href="https://artlibre.org/licence/lal/en/" target="_blank" rel="noopener">Free Art License</a> (gold tint)<span class="art-shared"></span></span></small></div>
 <section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your LOOK UP! dedication</div><h2>Aurora</h2><p class="star-intro">There it is. Your name, forever linked to a real star in the LOOK UP! registry.</p><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><figure class="gift-memory" hidden><img alt="A special memory from the sender"><figcaption>A little memory, just for you.</figcaption></figure><small>Example private message · never shared</small></div><div class="registry-record"><div class="registry-top"><span class="registry-seal" aria-hidden="true">✦</span><div><div class="eyebrow">LOOK UP! · dedication registry</div><strong>Your name, among the stars. Forever.</strong></div></div><dl><dt>Dedicated name</dt><dd>Aurora</dd><dt>Record number</dt><dd>LU-DEMO-000001</dd><dt>Astronomical identity</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Dedication term</dt><dd>Permanent</dd></dl><p class="registry-promise">One dedication. No expiry. No renewal fees. Never reassigned to another gift.</p><small>Example dedication record · preview</small></div><div class="eyebrow" style="margin-top:22px">Discover your star</div><details><summary>Explore the astronomical record</summary><dl><dt>Hipparcos identifier</dt><dd>HIP 15549</dd><dt>HD identifier</dt><dd>20644</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><small><a href="https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/hipparcos.html" target="_blank" rel="noopener noreferrer">Hipparcos catalogue · NASA HEASARC</a> · <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+15549" target="_blank" rel="noopener noreferrer">View this star in SIMBAD</a></small></details><figure class="constellation-photo"><div class="constellation-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg/960px-Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Astrophotograph of the real sky in the constellation Aries"><canvas id="constellation-chart" width="640" height="400" hidden aria-label="Catalogue-based star atlas"></canvas><div class="photo-label"><span>THE NIGHT SKY</span><strong>Aries</strong></div></div><figcaption>Real sky photograph · <a href="https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg" target="_blank" rel="noopener noreferrer">E. Slawik/NOIRLab/NSF/AURA/M. Zamani</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · cropped for display</figcaption></figure><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>Aurora is an orange giant. Its light has travelled for hundreds of years to reach us.</p><small><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+20644" target="_blank" rel="noopener noreferrer">SIMBAD star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · about stars</a></small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>The dedicated name is part of the LOOK UP! gift registry, separate from the star’s scientific catalogue designation. This preview shows an example record.</p></section>
-<script src="./lookup-constellations.js?v=23"></script><script src="./lookup-photo-resolver.js?v=23"></script>
+<script src="./lookup-constellations.js?v=23"></script><script src="./lookup-photo-resolver.js?v=23"></script><script src="./lookup-gift-profiles.js?v=24"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("sky"),ctx=canvas.getContext("2d");
 const manifest=window.LOOKUP_CONSTELLATIONS,query=new URLSearchParams(location.search),requested=query.get("constellation")||"Ari";
-const code=Object.hasOwn(manifest,requested)?requested:"Ari",gift=manifest[code],dedicatedName="Aurora",R=Math.PI/180,D=180/Math.PI,target=[gift.ra,gift.dec],centre=gift.centre;
+let builderGift=null,builderProfile=null;
+if(query.get("builder")==="1"){try{const d=JSON.parse(sessionStorage.getItem("lookup.builder.local.v1")||"null"),p=window.LOOKUP_PROFILES.find(x=>x.id===d?.profile);if(p&&typeof d.name==="string"&&d.name.trim()&&d.previewConstellation===requested){builderGift=d;builderProfile=p;}}catch{}}
+const code=Object.hasOwn(manifest,requested)?requested:"Ari",gift=manifest[code],dedicatedName=builderGift?builderGift.name.trim().slice(0,60):"Aurora",R=Math.PI/180,D=180/Math.PI,target=[gift.ra,gift.dec],centre=gift.centre;
 const isAries=code==="Ari",ramArt=new Image();if(!gift.art.local)ramArt.crossOrigin="anonymous";
 let tintedArt=null,artAnchors=[];
 ramArt.onload=()=>{if(gift.art.local)return;try{const c=document.createElement("canvas");c.width=ramArt.naturalWidth;c.height=ramArt.naturalHeight;const g=c.getContext("2d");g.drawImage(ramArt,0,0);g.globalCompositeOperation="source-atop";g.fillStyle="rgba(225,193,134,.38)";g.fillRect(0,0,c.width,c.height);tintedArt=c;}catch{}};
@@ -184,6 +186,22 @@ ramArt.src=gift.art.url;
 function setText(sel,value){const el=document.querySelector(sel);if(el)el.textContent=value;}
 setText("#target span",dedicatedName);setText("#constellation-hit",gift.name.toUpperCase());$("constellation-hit").setAttribute("aria-label","Reveal "+gift.name);
 setText("#gift-reveal .gift-kicker","This is for you, "+dedicatedName);setText("#sheet h2",dedicatedName);
+if(builderGift){
+ const d=builderGift,p=builderProfile,memorial=["memory","pet"].includes(p.id),twin=d.package==="twin",both=twin&&typeof d.secondName==="string"&&d.secondName.trim()?dedicatedName+" & "+d.secondName.trim().slice(0,60):dedicatedName;
+ const message=typeof d.message==="string"?d.message.slice(0,700):"",sender=typeof d.from==="string"?d.from.trim().slice(0,60):"",recipient=typeof d.recipient==="string"?d.recipient.trim().slice(0,60):"";
+ setText("#gift-cover h1",p.cover);setText("#gift-cover > p:not(.muted)",p.intro);
+ setText("#gift-reveal .gift-kicker",memorial?(recipient?"A gift for you, "+recipient:"In loving memory of "+both):"This is for you, "+both);
+ setText("#gift-reveal .note-heading",memorial?"A real star, in memory of "+both+".":twin?"Two names, one shared sky.":"A real star, dedicated to "+both+".");
+ setText("#gift-note p",message||"A little light, just for you.");setText("#gift-note .note-signature",sender?"From "+sender:"");
+ setText("#sheet .private-note p",message||"A little light, just for you.");setText("#sheet .private-note small",sender?"From "+sender+" · Private test message":"Private test message · never shared");
+ setText("#sheet .star-intro",memorial?"There it is. A little light in the sky in loving memory of "+dedicatedName+".": "There it is. A real star dedicated to "+dedicatedName+".");
+ setText("#gift-reveal > p:not(.muted)",twin?"Test preview: this shows the first sample star only. Pair allocation is not yet connected.":"A personal dedication preview. Your real registration is created only after payment.");
+ if(memorial){$("start").textContent="Find the memorial star ✧";setText("#sheet .registry-top strong","A little light. A lasting memory.");}
+ const back=document.createElement("a");back.href="./lookup-gift-builder.html";back.textContent="Return to Gift Builder";back.style.cssText="display:block;margin-top:12px;font-size:12px;color:#e4c99a";$("gift-cover").append(back);$("gift-reveal").append(back.cloneNode(true));
+ // Personalised demos are intentionally not shareable; no private data is sent in URLs or exports.
+ $("share-actions").hidden=true;$("share-actions").style.display="none";setText("#share-actions + p","Sharing is disabled in this local test. Private gift links will be generated after payment.");
+ const hiddenCopy=$("share-actions").previousElementSibling;if(hiddenCopy)hiddenCopy.textContent="Your test gift stays in this browser tab.";
+}
 const reg=$("sheet").querySelector(".registry-record dl").querySelectorAll("dd");reg[0].textContent=dedicatedName;reg[1].textContent="LU-DEMO-"+code.toUpperCase()+"-01";reg[2].textContent="HIP "+gift.hip;reg[3].textContent=gift.name;
 const detail=$("sheet").querySelector("details dl"),dd=detail.querySelectorAll("dd");dd[0].textContent="HIP "+gift.hip;
 if(gift.hd)dd[1].textContent=gift.hd;else{dd[1].previousElementSibling.remove();dd[1].remove();}
@@ -213,7 +231,8 @@ const credit=$("art-credit");if(!gift.art.local){credit.hidden=false;credit.quer
 let privateMemoryUrl=null,memoryVersion=0;
 const memoryFigures=Array.from(document.querySelectorAll(".gift-memory")),memoryInput=$("gift-photo-input");
 function replacePrivateMemory(url){const old=privateMemoryUrl;privateMemoryUrl=url;for(const figure of memoryFigures){const img=figure.querySelector("img");if(url){img.src=url;figure.hidden=false;}else{img.removeAttribute("src");figure.hidden=true;}}if(old)URL.revokeObjectURL(old);$("photo-clear").hidden=!url;}
-$("photo-review").hidden=query.get("review")!=="1";
+$("photo-review").hidden=query.get("review")!=="1"||!!builderGift;
+if(builderGift&&typeof builderGift.photo==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(builderGift.photo)&&builderGift.photo.length<=1500000){try{const bytes=atob(builderGift.photo.split(",")[1]),arr=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);replacePrivateMemory(URL.createObjectURL(new Blob([arr],{type:"image/jpeg"})));}catch{}}
 $("photo-clear").onclick=()=>{memoryVersion++;memoryInput.value="";replacePrivateMemory(null);$("photo-review-status").textContent="Photo removed. Preview only.";};
 memoryInput.onchange=async()=>{
  const file=memoryInput.files?.[0];if(!file)return;const version=++memoryVersion;
@@ -538,6 +557,7 @@ async function sharePublicLink(){
 $("share-link").onclick=sharePublicLink;
 function textAt(c,t,x,y,size,colour,font="system-ui"){c.fillStyle=colour;c.font=size+"px "+font;c.textAlign="center";c.fillText(t,x,y);}
 function makeStory(){
+ if(builderGift)return;
  // The private memory lives exclusively in DOM images, never in the share canvas or public payload.
  if(storyBusy)return;
  storyBusy=true;$("share-status").textContent="Preparing your public story image…";
