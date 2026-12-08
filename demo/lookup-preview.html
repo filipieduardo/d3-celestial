@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>LOOK UP! — Sky experience preview</title>
-<script src="../lib/d3.min.js"></script><script src="../lib/d3.geo.projection.min.js"></script><script src="../celestial.min.js"></script>
+<!-- Astronomical datasets from D3-Celestial; inside-sphere perspective renderer. -->
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#050711;color:#f7eedf}*{box-sizing:border-box}body{margin:0;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;transition:filter .8s,transform .8s}
@@ -20,11 +20,12 @@ header{position:fixed;inset:max(25px,env(safe-area-inset-top)) 18px auto;text-al
 @keyframes pulse{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
 #sheet{position:fixed;z-index:15;inset:auto 12px max(12px,env(safe-area-inset-bottom));max-width:490px;margin:auto;padding:22px;background:#111b2cf2;border:1px solid #d9bd8344;border-radius:24px;backdrop-filter:blur(18px);box-shadow:0 -15px 60px #0009}#sheet[hidden]{display:none}dl{display:grid;grid-template-columns:1fr auto;gap:11px;font-size:13px}dt{color:#aeb9ca}dd{margin:0;color:#f3e6ce}#sheet button{float:right}#direction{display:none;color:#e5ca94;font-size:28px;margin:0 auto 6px}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+#constellation-hit{position:fixed;display:none;z-index:3;transform:translate(-50%,-50%);font-size:12px;padding:8px 13px;background:#080d1caa;letter-spacing:.12em} #sky-mode{font-size:10px;letter-spacing:.16em;color:#a5afc3;margin-top:8px}
 </style></head>
 <body>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
-<header><div class="brand">LOOK UP!</div></header>
-<button id="target" aria-label="Open star details"><span>Your star</span></button>
+<header><div class="brand">LOOK UP!</div><div id="sky-mode">VIRTUAL SKY</div></header>
+<button id="target" aria-label="Open star details"><span>Your star</span></button><button id="constellation-hit" aria-label="Reveal Aries">ARIES ♈</button>
 <div id="intro"><div class="introinner"><div class="eyebrow">A little light, just for you</div><h1>There's something<br>up there for you.</h1><p>Discover your star, and the constellation that holds it.</p><button class="primary" id="start">Find My Star</button><button id="virtual">Explore without location</button><p class="muted">Private location processing on your device. Public demonstration.</p></div></div>
 <div id="hud"><div id="direction">↑</div><p id="status">Loading the sky…</p><div id="buttons"><button id="wide">Reveal Aries ♈</button><button id="near">Closer to my star</button><button id="live">Real sky</button></div><small>Virtual zoom is artistic · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
 <section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>A star in Aries</h2><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><p>Symbolic dedication preview. The glow is an artistic highlight, not an increase in the star’s actual brightness.</p></section>
@@ -75,30 +76,50 @@ async function enable(){
  openIntro();if(locationData){setMode("live");if(!result[0])$("status").textContent="Motion not available · drag to explore the real sky."}else{setMode("wide");$("status").textContent="Location unavailable · virtual sky opened."}
 }
 function openIntro(){started=true;$("intro").classList.add("hide");canvas.classList.remove("blurred");$("intro").setAttribute("aria-hidden","true");$("intro").inert=true}
-function setMode(next){mode=next;from={...view};artFrom=art;transition=performance.now();artGoal=next==="wide"?1:0;goal=next==="near"?{az:target[0],alt:target[1],fov:15}:next==="wide"?{az:centre[0],alt:centre[1],fov:48}:{az:0,alt:15,fov:72};refreshScene();if(next==="live"&&targetVec){goal.az=Math.atan2(targetVec[0],targetVec[1])*D;goal.alt=Math.asin(clamp(targetVec[2],-1,1))*D;}if(next==="live")art=artGoal=0;}
-$("start").onclick=enable;$("virtual").onclick=()=>{openIntro();setMode("wide")};$("wide").onclick=()=>setMode("wide");$("near").onclick=()=>setMode("near");$("live").onclick=enable;$("target").onclick=()=>{$("sheet").hidden=false};$("dismiss").onclick=()=>{$("sheet").hidden=true};
+function setMode(next){
+ const prior=mode;
+ if(next==="live"){pan=false;view={az:0,alt:15,fov:65};}
+ // Transform the current pointing direction into equatorial coordinates before the artistic reveal.
+ if(prior==="live"&&next!=="live"&&locationData){
+   const v=motion&&!pan&&Date.now()-motionTime<2500?motion.forward:vector(view.az,view.alt);
+   const lat=locationData.latitude*R,dec=Math.asin(clamp(v[1]*Math.cos(lat)+v[2]*Math.sin(lat),-1,1));
+   const hour=Math.atan2(-v[0],v[2]*Math.cos(lat)-v[1]*Math.sin(lat))*D;
+   view={az:wrap(sidereal()-hour),alt:dec*D,fov:view.fov};
+ }
+ mode=next;from={...view};artFrom=art;transition=performance.now();
+ artGoal=next==="wide"?1:0;
+ goal=next==="near"?{az:target[0],alt:target[1],fov:26}:next==="wide"?{az:centre[0],alt:centre[1],fov:54}:{az:0,alt:15,fov:65};
+ refreshScene();if(next==="live"){art=artFrom=artGoal=0;view={...goal};transition=0;}
+ $("sky-mode").textContent=next==="live"?"REAL SKY · APPROXIMATE":"VIRTUAL SKY";
+}
+$("start").onclick=enable;$("virtual").onclick=()=>{openIntro();setMode("wide")};$("wide").onclick=()=>setMode("wide");$("near").onclick=()=>setMode("near");$("live").onclick=enable;$("target").onclick=()=>{$("sheet").hidden=false};$("dismiss").onclick=()=>{$("sheet").hidden=true};$("constellation-hit").onclick=()=>setMode("wide");
 let drag=null,pan=false;
 canvas.addEventListener("pointerdown",e=>{if(mode!=="live"||!started)return;drag={x:e.clientX,y:e.clientY};pan=true;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener("pointermove",e=>{if(!drag)return;goal.az+=(drag.x-e.clientX)*.22;goal.alt=clamp(goal.alt+(e.clientY-drag.y)*.22,-89,89);view={...goal};transition=0;drag={x:e.clientX,y:e.clientY}});
 canvas.addEventListener("pointerup",()=>drag=null);canvas.addEventListener("pointercancel",()=>drag=null);
 function resize(){const r=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.round(W*r);canvas.height=Math.round(H*r);ctx.setTransform(r,0,0,r,0,0)}
 window.addEventListener("resize",resize);resize();
-const projectEngine=Celestial.projection("orthographic");
+// Perspective projection: camera at the centre of the celestial sphere.
 function render(now){
  frame=requestAnimationFrame(render);if(!W||!H)return;
  if(Date.now()-lastClock>2000&&ready)refreshScene();
  if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1)transition=0}
  let sensor=mode==="live"&&motion&&Date.now()-motionTime<2500&&!pan;
  const basis=sensor?motion:frameFor(view.az,view.alt);
- const scale=W/(2*Math.sin(view.fov*R/2));
- projectEngine.scale(scale).translate([W/2,H*.43]);
- function project(v){if(!v)return null;const z=dot(v,basis.forward);if(z<=0.02)return null;const x=dot(v,basis.right),y=dot(v,basis.up);return projectEngine([-Math.atan2(x,z)*D,Math.asin(clamp(y,-1,1))*D])}
+ const scale=Math.min(W,H)/(2*Math.tan(view.fov*R/2));
+ const cy=mode==="live"?H/2:H*.43;
+ function project(v){
+   if(!v)return null;
+   const z=dot(v,basis.forward);
+   if(z<=0.08)return null;
+   return [W/2+scale*dot(v,basis.right)/z,cy-scale*dot(v,basis.up)/z];
+ }
  function inside(p,m=0){return p&&p[0]>=-m&&p[0]<=W+m&&p[1]>=-m&&p[1]<=H+m}
  const bg=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,Math.max(W,H)*.8);bg.addColorStop(0,"#121e32");bg.addColorStop(.65,"#080d1b");bg.addColorStop(1,"#03050d");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(const s of scene){if(s.m>5.5||String(s.id)==="15549")continue;let p=project(s.v);if(!inside(p,8))continue;ctx.fillStyle="rgba(220,232,255,"+clamp(.93-s.m*.09,.2,.95)+")";ctx.beginPath();ctx.arc(p[0],p[1],Math.max(.65,2.4-s.m*.29),0,Math.PI*2);ctx.fill()}
  if(mode!=="near"||art>.02){
  for(const f of lineScene){if(mode!=="live"&&f.id!=="Ari")continue;ctx.strokeStyle=f.id==="Ari"?"#e5c58d":"#91a1be";ctx.lineWidth=f.id==="Ari"?1.2:.65;ctx.globalAlpha=(f.id==="Ari"?.7:.26)*(mode==="live"?1:art);for(const path of f.paths){ctx.beginPath();let moving=false;for(const v of path){const p=project(v);if(!inside(p,80)){moving=false;continue}if(!moving){ctx.moveTo(...p);moving=true}else ctx.lineTo(...p)}ctx.stroke()}ctx.globalAlpha=1}
- for(const n of nameScene){if(mode!=="live"||n.id!=="Ari")continue;const p=project(n.v);if(inside(p,10)){ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillStyle="#e4c88f";ctx.fillText("ARIES ♈",p[0],p[1]-14)}}
+ for(const n of nameScene){if(mode!=="live"||n.id==="Ari")continue;const p=project(n.v);if(inside(p,10)){ctx.font="10px system-ui";ctx.textAlign="center";ctx.fillStyle="#8998b0";ctx.fillText(n.name.toUpperCase(),p[0],p[1]-12)}}
  }
  if(art>.01&&mode!=="live"){
    const f=lineScene.find(x=>x.id==="Ari");const pts=f?f.paths[0].map(project):[];
@@ -110,6 +131,10 @@ function render(now){
      ctx.stroke(ram);ctx.restore();
    }
  }
+ const ari=nameScene.find(n=>n.id==="Ari"),ap=ari?project(ari.v):null;
+ const hit=$("constellation-hit");
+ hit.style.display=started&&mode==="live"&&inside(ap,-30)?"block":"none";
+ if(ap){hit.style.left=ap[0]+"px";hit.style.top=(ap[1]-20)+"px";}
  const p=project(targetVec),visible=inside(p,8);
  $("target").style.display=visible&&started?"block":"none";if(visible){$("target").style.left=p[0]+"px";$("target").style.top=p[1]+"px";if(!started){ctx.fillStyle="#f3d69a";ctx.beginPath();ctx.arc(p[0],p[1],3,0,Math.PI*2);ctx.fill()}}
  if(started&&ready){
