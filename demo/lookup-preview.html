@@ -34,15 +34,59 @@ header{position:fixed;inset:max(25px,env(safe-area-inset-top)) 18px auto;text-al
 #experience-tools button{font-size:11px;padding:9px 12px;background:#0a1324bb;border-color:#c9ab7250}
 #experience-tools button[aria-pressed=true]{color:#ffe0a2;border-color:#c9ab72aa}
 #sheet{max-height:calc(100dvh - 24px);overflow:auto}#share-actions{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 0}#share-actions button{float:none;flex:1;min-width:130px;font-size:12px;padding:11px 12px}#share-status{font-size:11px;min-height:15px;margin:8px 0}#story-preview{width:min(100%,240px);height:auto;display:block;margin:12px auto;border-radius:10px;border:1px solid #d9bd8344}#story-controls{display:flex;gap:6px;flex-wrap:wrap}#story-controls button,#story-controls a{float:none;font-size:12px;flex:1;text-align:center;padding:10px}#story-save{border:1px solid #d9bd8366;border-radius:30px;text-decoration:none}#fact{border-top:1px solid #d9bd8333;padding-top:12px}#fact small{margin-top:5px}
+/* Recipient-first design */
+:root{--paper:#f8f0df;--gold:#e4c99a;--serif:"Iowan Old Style",Baskerville,"Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-family:var(--sans);color:var(--paper)}
+body:not(.started) header{visibility:hidden}
+#intro{padding:25px;background:radial-gradient(ellipse at 50% 32%,#15223a30,transparent 55%),linear-gradient(0deg,#050810ec,#05081022 65%,#05081066);overflow-y:auto}
+#intro .introinner{width:100%;max-width:410px;margin:auto}.gift-brand{letter-spacing:.34em;font-size:12px;font-weight:650;color:var(--gold);margin-bottom:clamp(18px,5vh,40px)}.gift-mark{display:block;width:76px;height:76px;margin:0 auto 20px;filter:drop-shadow(0 0 22px #dfc18c60)}
+.gift-kicker{font-size:11px;font-weight:550;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+#intro h1{font-family:var(--serif);font-size:clamp(43px,11vw,66px);font-weight:400;letter-spacing:-.045em;line-height:1.02;color:var(--paper);margin:14px 0 20px}
+#intro p{font-size:16px;line-height:1.65;color:#d1d9e5;margin:0 auto 16px;max-width:310px}
+#intro .introinner button{margin:14px 0 0;min-height:54px;font-size:15px}
+button.primary,#near{background:linear-gradient(145deg,#f1dfb7,#d9b980);color:#16161c;border:1px solid #ecd7ab;font-weight:650;box-shadow:0 8px 35px #b9975220}
+button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
+#intro #virtual{background:none;border-color:transparent;color:#d9dce6;margin-top:2px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#intro .introinner .muted{font-size:11px;line-height:1.45;color:#aab4c4;margin-top:17px}
+#gift-note{background:linear-gradient(145deg,#f7f0e4,#e9dbc6);color:#342d27;padding:25px 23px;margin:18px auto 22px;border-radius:4px 4px 24px 4px;box-shadow:0 18px 55px #0006;position:relative;max-width:355px;text-align:left}
+#gift-note:before{content:"✦";position:absolute;top:14px;right:18px;color:#a68a56;font-size:22px}
+#gift-note p{font-family:var(--serif);font-size:22px;line-height:1.4;color:#342d27;margin:0;max-width:none}
+#gift-note .note-label{font:600 10px var(--sans);letter-spacing:.14em;color:#795e40;text-transform:uppercase;margin-bottom:13px}
+#gift-note .note-signature{font:500 12px var(--sans);color:#795e40;margin-top:18px}
+#intro .gift-name{color:var(--gold);font-style:italic}#intro .note-heading{font-size:clamp(37px,9.5vw,51px)}
+#sky-mode{font-size:10px;letter-spacing:.13em;color:#c3ccdc}#compass{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.035em;color:#d5c7a9}
+#experience-tools{top:max(104px,calc(env(safe-area-inset-top) + 95px));gap:6px}#experience-tools button{font-size:11px;min-height:36px;padding:8px 11px;border-radius:18px;background:#0c1423c7}
+#guidance{font-size:16px;font-weight:500;line-height:1.4}#hud{left:22px;right:22px;bottom:max(22px,env(safe-area-inset-bottom))}
+#status{font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--paper);margin-bottom:14px}#hud small{font-size:10px;color:#929db1;opacity:.82}
+#buttons button{font-size:13px;max-width:310px}#near{width:min(100%,300px)}
+#sheet{background:linear-gradient(160deg,#152033f7,#0a111efb 65%);border-color:#e3c99b3d;max-height:min(83dvh,780px);padding:24px 23px 18px;border-radius:26px}
+#sheet h2{font-family:var(--serif);font-size:clamp(37px,10vw,48px);line-height:1;color:var(--paper);letter-spacing:-.03em;margin:12px 0}
+#sheet .eyebrow{color:var(--gold);letter-spacing:.13em;font-size:10px}#sheet p{font-size:14px;line-height:1.6;color:#c6d0df}#sheet #dismiss{min-height:36px;padding:8px 13px;font-size:12px}
+#sheet .star-intro{font-family:var(--serif);font-size:19px;color:#e7d7b8;margin:0 0 18px}
+#sheet .fact-card{background:#ffffff06;border:1px solid #e3c99b25;padding:15px;border-radius:15px;margin:15px 0}#sheet .fact-card p{margin:7px 0;font-size:14px}
+#sheet details{border-top:1px solid #e3c99b25;border-bottom:1px solid #e3c99b25;padding:12px 0;color:#dce2ee;font-size:13px}#sheet summary{cursor:pointer;padding:5px 0;font-weight:600;color:#e5cfaa}#sheet dl{font-size:13px;gap:10px}
+#sheet #share-actions button{font-size:13px;min-height:45px}#sheet .private-note{border-left:2px solid #d9bd8366;padding:4px 0 4px 14px;margin:20px 0}#sheet .private-note p{font-family:var(--serif);font-size:19px;line-height:1.4;color:#eee2cb;margin:5px 0}
+#target span{font-family:var(--serif);font-size:18px;color:#f3e0b9}
+@media(max-height:660px){#intro .gift-brand{margin-bottom:12px}.gift-mark{width:48px;height:48px;margin-bottom:10px}#intro h1{font-size:38px;margin:9px 0 12px}#gift-note{padding:17px;margin:13px auto}#gift-note p{font-size:18px}}
 </style></head>
 <body>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
 <header><div class="brand">LOOK UP!</div><div id="sky-mode">VIRTUAL SKY</div></header>
 <button id="target" aria-label="Open star details"><span>Aurora</span></button><button id="constellation-hit" aria-label="Reveal Aries">ARIES ♈</button>
-<div id="intro"><div class="introinner"><div class="eyebrow">A little light, just for you</div><h1>There's something<br>up there for you.</h1><p>Discover your star, and the constellation that holds it.</p><button class="primary" id="start">Find My Star</button><button id="virtual">Explore without location</button><p class="muted">Private location processing on your device. Public demonstration.</p></div></div>
+<div id="intro"><div class="introinner">
+<div class="gift-brand">LOOK UP!</div>
+<div id="gift-cover">
+<svg class="gift-mark" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#ddc294" stroke-opacity=".45"/><circle cx="40" cy="40" r="25" fill="none" stroke="#ddc294" stroke-opacity=".25" stroke-dasharray="1 5"/><path d="M40 7 45 34 73 40 45 46 40 73 35 46 7 40 35 34Z" fill="#f1deb0"/><circle cx="40" cy="40" r="3" fill="#fff8e6"/></svg>
+<div class="gift-kicker">A gift, just for you</div><h1>There's something<br>up there <em class="gift-name">for you.</em></h1>
+<p>Someone was thinking of you and wanted to give you something a little different.</p>
+<button class="primary" id="open-gift">Open your gift <span aria-hidden="true">✧</span></button>
+<p class="muted">A personal gift experience · demonstration</p></div>
+<div id="gift-reveal" hidden><div class="gift-kicker">This is for you, Aurora</div><h1 class="note-heading">A real star,<br><em class="gift-name">dedicated to you.</em></h1>
+<div id="gift-note"><div class="note-label">A message just for you</div><p>Whenever you look up, I hope this little light reminds you how much you mean to me.</p><div class="note-signature">With love · example gift message</div></div>
+<p>Ready to find your star?</p><button class="primary" id="start">Find my star <span aria-hidden="true">↗</span></button><button id="virtual">Explore without location</button>
+<p class="muted">Your location stays on your device. Move your phone or explore by touch.</p></div></div></div>
 <div id="bottom-gradient" hidden aria-hidden="true"></div><div id="compass" hidden></div><div id="reticle" hidden><div id="direction" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5 L39 38 L24 29 L9 38 Z" fill="#e5ca94" stroke="#f8e4bc" stroke-width=".8" stroke-linejoin="round"/></svg></div><p id="guidance"></p></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="false">Phone view: off</button><button id="sound-toggle" aria-pressed="false">Sound: off</button></div>
-<div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>Explore Aries ♈</button><button id="near" hidden>Closer to my star</button><button id="live" hidden>Search the real sky</button><button id="virtual-search" hidden>Search virtually</button></div><small>Virtual zoom is artistic · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
-<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>Aurora</h2><p class="muted">Your dedicated star in Aries · fictional demonstration name</p><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><div id="fact"><div class="eyebrow">Did you know?</div><p>This star belongs to spectral class K, with an orange hue. Its colour is a clue to its surface temperature.</p><small><a href="https://exopla.net/star-names/database/naked-eye-catalog/" target="_blank" rel="noopener noreferrer">Star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · stellar colours</a></small></div><div class="eyebrow" style="margin-top:18px">Want to show someone your star?</div><p>Share your gift with the people you love. Your personal gift message stays private.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>Symbolic dedication preview. The glow is artistic, not an increase in the star’s actual brightness.</p></section>
+<div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Search virtually</button></div><small>Virtual zoom is artistic · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
+<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>Aurora</h2><p class="star-intro">There it is. A little light in the universe, dedicated to you.</p><div class="eyebrow">Your star lives in the constellation Aries</div><details><summary>Explore the real star</summary><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl></details><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>This star belongs to spectral class K, with an orange hue. Its colour is a clue to its surface temperature.</p><small><a href="https://exopla.net/star-names/database/naked-eye-catalog/" target="_blank" rel="noopener noreferrer">Star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · stellar colours</a></small></div><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><small>Example private message · never shared</small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>Preview with fictional gift details. The star is real; the dedication and visual glow are symbolic.</p></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("sky"),ctx=canvas.getContext("2d");
@@ -119,7 +163,7 @@ async function enable(){
  if(locationData){setMode("live");pan=!motionAllowed;searchNotice=!motionAllowed?"Motion unavailable · use touch to search.":"";}
  else{setMode("hunt");pan=!motionAllowed;searchNotice="Location unavailable · virtual sky search.";}
 }
-function openIntro(){started=true;$("intro").classList.add("hide");canvas.classList.remove("blurred");$("intro").setAttribute("aria-hidden","true");$("intro").inert=true;$("hud").hidden=false;$("bottom-gradient").hidden=false;$("experience-tools").hidden=false;}
+function openIntro(){started=true;document.body.classList.add("started");$("intro").classList.add("hide");canvas.classList.remove("blurred");$("intro").setAttribute("aria-hidden","true");$("intro").inert=true;$("hud").hidden=false;$("bottom-gradient").hidden=false;$("experience-tools").hidden=false;}
 function isSearch(){return mode==="live"||mode==="hunt";}
 function setMode(next){
  const prior=mode;
@@ -149,6 +193,7 @@ function setMode(next){
  $("sky-mode").textContent=next==="live"?"REAL SKY · APPROXIMATE":next==="hunt"?"VIRTUAL SKY · SEARCH":"VIRTUAL SKY";
  $("sheet").hidden=true;
 }
+$("open-gift").onclick=()=>{$("gift-cover").hidden=true;$("gift-reveal").hidden=false;$("start").focus({preventScroll:true});};
 $("start").onclick=enable;
 $("virtual").onclick=()=>{openIntro();setMode("hunt");pan=true};
 $("virtual-search").onclick=()=>setMode("hunt");
@@ -338,8 +383,11 @@ function render(now){
    return [W/2+scale*dot(v,basis.right)/z,cy-scale*dot(v,basis.up)/z];
  }
  function inside(p,m=0){return p&&p[0]>=-m&&p[0]<=W+m&&p[1]>=-m&&p[1]<=H+m}
- const bg=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,Math.max(W,H)*.8);bg.addColorStop(0,"#121e32");bg.addColorStop(.65,"#080d1b");bg.addColorStop(1,"#03050d");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- for(const s of scene){if(s.m>5.5||(found&&String(s.id)==="15549"))continue;let p=project(s.v);if(!inside(p,8))continue;ctx.fillStyle="rgba(220,232,255,"+clamp(.93-s.m*.09,.2,.95)+")";ctx.beginPath();ctx.arc(p[0],p[1],Math.max(.65,2.4-s.m*.29),0,Math.PI*2);ctx.fill()}
+ const bg=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,Math.max(W,H)*.8);bg.addColorStop(0,"#17243b");bg.addColorStop(.42,"#101829");bg.addColorStop(.75,"#080d19");bg.addColorStop(1,"#04060d");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(const s of scene){if(s.m>6||(found&&String(s.id)==="15549"))continue;let p=project(s.v);if(!inside(p,8))continue;
+ const radius=Math.max(.42,2.3-s.m*.31),alpha=clamp(1.02-s.m*.115,.22,.98);
+ if(s.m<2.4){const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],radius*4.5);g.addColorStop(0,"#f4e7cc55");g.addColorStop(1,"#f4e7cc00");ctx.fillStyle=g;ctx.fillRect(p[0]-radius*4.5,p[1]-radius*4.5,radius*9,radius*9);}
+ ctx.fillStyle="rgba(228,237,255,"+alpha+")";ctx.beginPath();ctx.arc(p[0],p[1],radius,0,Math.PI*2);ctx.fill()}
  if(mode!=="near"||art>.02){
  for(const f of lineScene){if(!isSearch()&&f.id!=="Ari")continue;ctx.strokeStyle=f.id==="Ari"&&found?"#e5c58d":"#91a1be";ctx.lineWidth=f.id==="Ari"&&found?1.2:.65;ctx.globalAlpha=(f.id==="Ari"&&found?.7:.26)*(isSearch()?1:art);for(const path of f.paths){ctx.beginPath();let moving=false;for(const v of path){const p=project(v);if(!inside(p,80)){moving=false;continue}if(!moving){ctx.moveTo(...p);moving=true}else ctx.lineTo(...p)}ctx.stroke()}ctx.globalAlpha=1}
  for(const n of nameScene){if(!isSearch()||(n.id==="Ari"&&found))continue;const p=project(n.v);if(inside(p,10)){ctx.font="10px system-ui";ctx.textAlign="center";ctx.fillStyle="#8998b0";ctx.fillText(n.name.toUpperCase(),p[0],p[1]-12)}}
@@ -394,8 +442,8 @@ function render(now){
    }else if(!found){
      if(error<=8){
        if(!alignedSince)alignedSince=now;
-       $("status").textContent="Hold here…";
-       guidance.textContent="Hold steady · Aries is coming into view.";
+       $("status").textContent="You’re almost there.";
+       guidance.textContent="Hold still for a moment…";
        if(now-alignedSince>=650){found=true;art=artGoal=1;alignedSince=0;discoveryChime();}
      }else{
        alignedSince=0;
@@ -406,13 +454,13 @@ function render(now){
        const h=Math.abs(horizontalError)>5?(horizontalError>0?"Turn right ":"Turn left ")+Math.round(Math.abs(horizontalError))+"°":"";
        const v=Math.abs(verticalError)>5?(verticalError>0?"Tilt up ":"Tilt down ")+Math.round(Math.abs(verticalError))+"°":"";
        guidance.textContent=[h,v].filter(Boolean).join(" · ");
-       $("status").textContent=pan?"Follow the arrow · drag to find Aries.":"Follow the arrow · move your phone to find Aries.";
+       $("status").textContent=pan?"Follow the arrow with your finger.":"Follow the light. Your star is waiting.";
      }
    }else{
-     $("status").textContent="You found Aries! Tap the constellation or move closer to your star.";
+     $("status").textContent="You found Aries. Your star is right here.";
    }
  }else{
-   $("status").textContent=mode==="wide"?"Aries · an artistic constellation illustration.":"Discover Aurora · tap your star to reopen its details.";
+   $("status").textContent=mode==="wide"?"Among all these stars, one is for you.":"Aurora. A little light, just for you.";
  }
  }
 }
