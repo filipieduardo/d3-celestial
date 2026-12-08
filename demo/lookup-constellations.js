@@ -317,7 +317,7 @@ window.LOOKUP_CONSTELLATIONS = {
       "local": true
     },
     "photo": {
-      "url": "https://noirlab.edu/public/media/archives/images/screen/aries.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg/960px-Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg",
       "source": "https://noirlab.edu/public/images/aries",
       "verified": true
     },
@@ -3986,7 +3986,38 @@ window.LOOKUP_CONSTELLATIONS = {
     "dec": -68.603,
     "mag": 5.11,
     "wideFov": 54,
-    "art": null,
+    "art": {
+      "url": "https://raw.githubusercontent.com/Stellarium/stellarium-skycultures/master/western/illustrations/triangulum-australe.webp",
+      "original": "https://raw.githubusercontent.com/Stellarium/stellarium-skycultures/master/western/illustrations/triangulum-australe.webp",
+      "size": [
+        128,
+        128
+      ],
+      "anchors": [
+        {
+          "pos": [
+            26,
+            12
+          ],
+          "hip": 77952
+        },
+        {
+          "pos": [
+            108,
+            15
+          ],
+          "hip": 74946
+        },
+        {
+          "pos": [
+            60,
+            106
+          ],
+          "hip": 82273
+        }
+      ],
+      "shared": null
+    },
     "photo": {
       "url": "https://noirlab.edu/public/media/archives/images/screen/triangulum-australe.jpg",
       "source": "https://noirlab.edu/public/images/triangulum-australe",
