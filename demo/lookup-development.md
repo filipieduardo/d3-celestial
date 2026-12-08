@@ -27,3 +27,7 @@ The production server and private gift registry remain separate. This document d
 6. Stories export includes the dedicated name, public sky view, public facts and confirmed official Instagram handle. No private text or imagery. Native share or save-to-photos fallback; Instagram mentions and link stickers must be added by the user.
 
 The static public prototype uses the fictional dedicated name Aurora. It is not connected to any real recipient or registration. Individual secure public links, first-contact private message, and storefront checkout remain pending. Do not put customer data in this public fork.
+
+## Constellation imagery
+
+Use one licensed real-sky photograph per IAU constellation, shared by all stars in that constellation, with visible attribution, source, licence and disclosure of display cropping. Aries prototype uses E. Slawik/NOIRLab/NSF/AURA/M. Zamani, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg. This photo is of the constellation region, not a verified close-up of the dedicated star. Store production images locally with a constellation-code asset manifest; verify all 88 individually before launch. Keep facts concise and specific to the actual star.
