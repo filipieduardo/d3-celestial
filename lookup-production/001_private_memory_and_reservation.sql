@@ -1,5 +1,6 @@
--- LOOK UP! staging migration. Review against live schema before applying.
--- No customer data, credentials or live checkout changes.
+-- LOOK UP! production deployment step 1: private photos and permanent reservations.
+-- Run in the existing lookupgift Supabase SQL Editor as postgres.
+-- Transactional; does not enable stock, publish products or process payments.
 begin;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values ('lookup-gift-memories','lookup-gift-memories',false,5242880,array['image/jpeg','image/png','image/webp'])
@@ -34,6 +35,9 @@ insert into public.star_dedication_reservations(star_id)
 create or replace function public.reserve_star_permanently() returns trigger
 language plpgsql security definer set search_path='' as $$
 begin
+ if exists(select 1 from public.star_dedication_reservations where star_id=new.star_id) then
+  raise exception 'This star is permanently reserved';
+ end if;
  if exists(select 1 from public.registrations where id=new.registration_id and not is_test) then
   insert into public.star_dedication_reservations(star_id) values(new.star_id);
  end if;
@@ -89,3 +93,11 @@ $$;
 revoke all on function public.get_private_gift_memory(text) from public,anon,authenticated;
 grant execute on function public.get_private_gift_memory(text) to service_role;
 commit;
+-- Expected: all five verification checks return true.
+select
+ (select not public from storage.buckets where id='lookup-gift-memories') as private_bucket,
+ (to_regclass('public.gift_memories') is not null) as photo_table,
+ (to_regclass('public.star_dedication_reservations') is not null) as permanent_ledger,
+ (exists(select 1 from pg_trigger where tgname='lookup_reserve_star' and not tgisinternal)) as reservation_trigger,
+ (not has_function_privilege('anon','public.get_private_gift_memory(text)','EXECUTE')
+  and has_function_privilege('service_role','public.get_private_gift_memory(text)','EXECUTE')) as token_rpc_protected;
