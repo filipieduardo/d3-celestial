@@ -67,12 +67,27 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 #sheet #share-actions button{font-size:13px;min-height:45px}#sheet .private-note{border-left:2px solid #d9bd8366;padding:4px 0 4px 14px;margin:20px 0}#sheet .private-note p{font-family:var(--serif);font-size:19px;line-height:1.4;color:#eee2cb;margin:5px 0}
 #target span{font-family:var(--serif);font-size:18px;color:#f3e0b9}
 @media(max-height:660px){#intro .gift-brand{margin-bottom:12px}.gift-mark{width:48px;height:48px;margin-bottom:10px}#intro h1{font-size:38px;margin:9px 0 12px}#gift-note{padding:17px;margin:13px auto}#gift-note p{font-size:18px}}
+/* Soft transitions, with reduced-motion support. */
+@keyframes gift-arrive{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes gift-letter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sheet-arrive{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+#gift-reveal:not([hidden]){animation:gift-arrive .75s ease both}
+#gift-reveal:not([hidden]) #gift-note{animation:gift-letter .95s .12s ease both}
+#gift-reveal:not([hidden]) #start{animation:gift-arrive .65s .35s ease both}
+#sheet:not([hidden]){animation:sheet-arrive .65s cubic-bezier(.2,.75,.25,1) both}
+.type-text{position:relative}
+.type-reserve{visibility:hidden;white-space:pre-wrap}
+.type-ink{position:absolute;inset:0;white-space:pre-wrap}
+.type-ink.typing:after{content:"";display:inline-block;height:.9em;width:1px;margin-left:2px;background:currentColor;vertical-align:-.06em;animation:pulse 1s infinite}
+#intro-audio{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:12;background:#0c1423c7;font-size:11px;padding:7px 12px;min-height:36px}
+#align-phone{font-size:11px}
+@media(prefers-reduced-motion:reduce){#gift-reveal,#gift-note,#start,#sheet,.type-ink{animation:none!important}}
 </style></head>
 <body>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
 <header><div class="brand">LOOK UP!</div><div id="sky-mode">VIRTUAL SKY</div></header>
 <button id="target" aria-label="Open star details"><span>Aurora</span></button><button id="constellation-hit" aria-label="Reveal Aries">ARIES ♈</button>
-<div id="intro"><div class="introinner">
+<div id="intro"><button id="intro-audio" aria-pressed="true">Sound: on</button><div class="introinner">
 <div class="gift-brand">LOOK UP!</div>
 <div id="gift-cover">
 <svg class="gift-mark" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#ddc294" stroke-opacity=".45"/><circle cx="40" cy="40" r="25" fill="none" stroke="#ddc294" stroke-opacity=".25" stroke-dasharray="1 5"/><path d="M40 7 45 34 73 40 45 46 40 73 35 46 7 40 35 34Z" fill="#f1deb0"/><circle cx="40" cy="40" r="3" fill="#fff8e6"/></svg>
@@ -84,7 +99,7 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 <div id="gift-note"><div class="note-label">A message just for you</div><p>Whenever you look up, I hope this little light reminds you how much you mean to me.</p><div class="note-signature">With love · example gift message</div></div>
 <p>Ready to find your star?</p><button class="primary" id="start">Find my star <span aria-hidden="true">↗</span></button><button id="virtual">Explore without location</button>
 <p class="muted">Your location stays on your device. Move your phone or explore by touch.</p></div></div></div>
-<div id="bottom-gradient" hidden aria-hidden="true"></div><div id="compass" hidden></div><div id="reticle" hidden><div id="direction" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5 L39 38 L24 29 L9 38 Z" fill="#e5ca94" stroke="#f8e4bc" stroke-width=".8" stroke-linejoin="round"/></svg></div><p id="guidance"></p></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="false">Phone view: off</button><button id="sound-toggle" aria-pressed="false">Sound: off</button></div>
+<div id="bottom-gradient" hidden aria-hidden="true"></div><div id="compass" hidden></div><div id="reticle" hidden><div id="direction" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5 L39 38 L24 29 L9 38 Z" fill="#e5ca94" stroke="#f8e4bc" stroke-width=".8" stroke-linejoin="round"/></svg></div><p id="guidance"></p></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="true">Phone view: on</button><button id="sound-toggle" aria-pressed="true">Sound: on</button><button id="align-phone" hidden>Align with phone</button></div>
 <div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Search virtually</button></div><small>Virtual zoom is artistic · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
 <section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>Aurora</h2><p class="star-intro">There it is. A little light in the universe, dedicated to you.</p><div class="eyebrow">Your star lives in the constellation Aries</div><details><summary>Explore the real star</summary><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl></details><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>Aurora is an orange giant. Its light has travelled through space for hundreds of years before reaching us. Look up, and you're seeing a little piece of the past.</p><small><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+20644" target="_blank" rel="noopener noreferrer">SIMBAD star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · about stars</a></small></div><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><small>Example private message · never shared</small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>Preview with fictional gift details. The star is real; the dedication and visual glow are symbolic.</p></section>
 <script>
@@ -96,7 +111,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+180)%360+360)%360-180
 let stars=[],lines=[],names=[],ready=false,mode="intro",started=false,locationData=null,motion=null,motionTime=0,alphaOffset=null,lastAbsolute=false;
 let view={az:0,alt:15,fov:65},from={...view},goal={...view},transition=0,art=0,artFrom=0,artGoal=0;
 let found=false,alignedSince=0,searchNotice="",lastUi=0,openDetailsAfterZoom=false;
-let virtualAnchor=null,manualRoll=0,lastBasis=null,motionAllowed=false;
+let virtualAnchor=null,liveAnchor=null,manualRoll=0,lastBasis=null,motionAllowed=false;
 let W=0,H=0,lastClock=0,scene=[],lineScene=[],nameScene=[],targetVec=null,frame=0;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vector=(lon,lat)=>[Math.cos(lat*R)*Math.sin(lon*R),Math.cos(lat*R)*Math.cos(lon*R),Math.sin(lat*R)];
@@ -172,8 +187,9 @@ function setMode(next){
  openDetailsAfterZoom=next==="near";
  if(next!==prior&&(next==="near"||next==="wide"))zoomSound(next==="near");
  if(next==="live"||next==="hunt"){
+   drag=null;
    if(next==="live"&&!lastAbsolute&&alphaOffset===null){motion=null;motionTime=0;}
-   found=false;alignedSince=0;pan=!motionAllowed;searchNotice="";virtualAnchor=null;manualRoll=0;
+   found=false;alignedSince=0;pan=!motionAllowed;searchNotice="";virtualAnchor=null;liveAnchor=null;manualRoll=0;
    view={az:next==="hunt"?-35:0,alt:15,fov:65};
    if(next==="live"&&motion&&Date.now()-motionTime<2500){
      view.az=Math.atan2(motion.forward[0],motion.forward[1])*D;
@@ -194,14 +210,34 @@ function setMode(next){
  $("sky-mode").textContent=next==="live"?"REAL SKY · APPROXIMATE":next==="hunt"?"VIRTUAL SKY · SEARCH":"VIRTUAL SKY";
  $("sheet").hidden=true;
 }
-$("open-gift").onclick=()=>{$("gift-cover").hidden=true;$("gift-reveal").hidden=false;$("start").focus({preventScroll:true});};
+let typingSerial=0;
+function typeText(el,delay=0){
+ if(!el)return;
+ const full=el.dataset.fullText||el.textContent;el.dataset.fullText=full;
+ if(reduced){el.textContent=full;return;}
+ const serial=String(++typingSerial);el.dataset.typingSerial=serial;
+ el.classList.add("type-text");el.setAttribute("aria-label",full);
+ const reserve=document.createElement("span"),ink=document.createElement("span");
+ reserve.className="type-reserve";reserve.textContent=full;reserve.setAttribute("aria-hidden","true");
+ ink.className="type-ink typing";ink.setAttribute("aria-hidden","true");
+ el.replaceChildren(reserve,ink);
+ const start=performance.now()+delay,chars=Array.from(full),duration=Math.min(3400,Math.max(850,chars.length*31));
+ function tick(now){if(el.dataset.typingSerial!==serial)return;const n=Math.floor(clamp((now-start)/duration,0,1)*chars.length);ink.textContent=chars.slice(0,n).join("");if(n<chars.length)requestAnimationFrame(tick);else ink.classList.remove("typing");}
+ requestAnimationFrame(tick);
+}
+function showDetails(){const el=$("sheet");if(!el.hidden)return;el.hidden=false;el.scrollTop=0;typeText(el.querySelector(".star-intro"),200);typeText(el.querySelector(".private-note p"),450);}
+$("open-gift").onclick=()=>{
+ if(soundOn&&!audio)toggleSound(true);
+ $("gift-cover").hidden=true;$("gift-reveal").hidden=false;
+ typeText($("gift-note").querySelector("p"),350);
+};
 $("start").onclick=enable;
 $("virtual").onclick=()=>{openIntro();setMode("hunt");pan=true};
 $("virtual-search").onclick=()=>setMode("hunt");
 $("wide").onclick=()=>setMode("wide");
 $("near").onclick=()=>setMode("near");
 $("live").onclick=enable;
-$("target").onclick=()=>{if(found)$("sheet").hidden=false};
+$("target").onclick=()=>{if(found)showDetails()};
 $("dismiss").onclick=()=>{$("sheet").hidden=true};
 $("constellation-hit").onclick=()=>{if(found)setMode("wide")};
 let drag=null,pan=false;
@@ -210,9 +246,9 @@ $("motion-toggle").onclick=async()=>{
  if(!pan){captureView(lastBasis);pan=true;alignedSince=0;searchNotice="";return;}
  motionAllowed=await requestMotion();
  if(!motionAllowed){searchNotice="Motion access unavailable. Continue using touch.";return;}
- virtualAnchor=null;pan=false;alignedSince=0;searchNotice="";
+ virtualAnchor=null;liveAnchor=null;pan=false;alignedSince=0;searchNotice="";
 };
-let audio=null,audioGain=null,soundOn=false;
+let audio=null,audioGain=null,soundOn=true,audioBusy=false;
 let padInput=null,nextPadTime=0,padIndex=0;
 const padChords=[
  [261.626,329.628,391.995,493.883,587.330],
@@ -265,7 +301,9 @@ function scheduleCelestialPad(){
  nextPadTime=t+9.5;
 }
 
-async function toggleSound(){
+async function toggleSound(force){
+ if(audioBusy)return;audioBusy=true;
+ const next=typeof force==="boolean"?force:!soundOn;
  try{
  if(!audio){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Audio not supported");
@@ -274,12 +312,14 @@ async function toggleSound(){
 
  }
  if(audio.state!=="running")await audio.resume();
- soundOn=!soundOn;const t=audio.currentTime;
+ soundOn=next;const t=audio.currentTime;
  audioGain.gain.cancelScheduledValues(t);audioGain.gain.setTargetAtTime(soundOn?.065:0,t,.35);
- $("sound-toggle").textContent="Sound: "+(soundOn?"on":"off");$("sound-toggle").setAttribute("aria-pressed",String(soundOn));
- }catch{$("sound-toggle").textContent="Sound unavailable";$("sound-toggle").disabled=true;}
+ for(const id of ["sound-toggle","intro-audio"]){$(id).textContent="Sound: "+(soundOn?"on":"off");$(id).setAttribute("aria-pressed",String(soundOn));}
+ }catch{soundOn=false;for(const id of ["sound-toggle","intro-audio"]){$(id).textContent="Sound unavailable";$(id).setAttribute("aria-pressed","false");}}
+ finally{audioBusy=false;}
 }
-$("sound-toggle").onclick=toggleSound;
+$("sound-toggle").onclick=()=>toggleSound();
+$("intro-audio").onclick=()=>toggleSound();
 function discoveryChime(){
  if(!soundOn||!audio||audio.state!=="running")return;
  const t=audio.currentTime;
@@ -350,11 +390,21 @@ $("story-send").onclick=async()=>{
  $("share-status").textContent="Image sharing is unavailable here. Save the image and upload it in Instagram Stories.";
 };
 canvas.addEventListener("pointerdown",e=>{
- if(!isSearch()||!started||!pan)return;
- drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
+ if(!isSearch()||!started||drag)return;
+ captureView(lastBasis);drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};canvas.setPointerCapture(e.pointerId);
 });
-canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=drag.x-e.clientX,dy=e.clientY-drag.y,c=Math.cos(manualRoll),sn=Math.sin(manualRoll);goal.az+=(dx*c-dy*sn)*.25;goal.alt=clamp(goal.alt+(dy*c+dx*sn)*.25,-89.9,89.9);view={...goal};transition=0;drag={x:e.clientX,y:e.clientY}});
-canvas.addEventListener("pointerup",()=>drag=null);canvas.addEventListener("pointercancel",()=>drag=null);
+canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=drag.x-e.clientX,dy=e.clientY-drag.y,c=Math.cos(manualRoll),sn=Math.sin(manualRoll);goal.az+=(dx*c-dy*sn)*.25;goal.alt=clamp(goal.alt+(dy*c+dx*sn)*.25,-89.9,89.9);view={...goal};transition=0;drag={...drag,x:e.clientX,y:e.clientY,moved:true}});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ const moved=drag.moved;drag=null;
+ if(!moved||pan)return;
+ const physical=freshMotion(),destination=frameFor(view.az,view.alt,manualRoll);
+ if(physical){const anchor={origin:physical,destination};if(mode==="hunt")virtualAnchor=anchor;else if(mode==="live")liveAnchor=anchor;}
+ else pan=true;
+ alignedSince=0;
+}
+canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
+$("align-phone").onclick=()=>{liveAnchor=null;pan=false;alignedSince=0;};
 function resize(){const r=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.round(W*r);canvas.height=Math.round(H*r);ctx.setTransform(r,0,0,r,0,0)}
 window.addEventListener("resize",resize);resize();
 // Perspective projection: camera at the centre of the celestial sphere.
@@ -362,18 +412,18 @@ function render(now){
  frame=requestAnimationFrame(render);if(!W||!H)return;
  scheduleCelestialPad();
  if(Date.now()-lastClock>2000&&ready)refreshScene();
- if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1){transition=0;if(openDetailsAfterZoom&&mode==="near"){openDetailsAfterZoom=false;$("sheet").hidden=false;}}}
+ if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1){transition=0;if(openDetailsAfterZoom&&mode==="near"){openDetailsAfterZoom=false;showDetails();}}}
  const physical=freshMotion();
- let sensor=isSearch()&&physical&&!pan;
+ let sensor=isSearch()&&physical&&!pan&&!drag;
  if(sensor&&mode==="hunt"&&!virtualAnchor)virtualAnchor={origin:physical,destination:frameFor(view.az,view.alt,manualRoll)};
- if(isSearch()&&!pan&&!sensor&&lastBasis)captureView(lastBasis);
+ if(isSearch()&&!pan&&!sensor&&!drag&&lastBasis)captureView(lastBasis);
  // Ambient cinematic drift is a camera movement, not a change to star coordinates.
  // In real-sky mode the camera follows the sensors and the actual sidereal calculation.
  const phase=now/1000*2*Math.PI/28;
  const amplitude=!reduced&&!isSearch()?view.fov/48:0;
  const driftAz=2.2*amplitude*Math.sin(phase);
  const driftAlt=.45*amplitude*Math.sin(phase*.5);
- const basis=sensor?(mode==="hunt"?mapBasis(physical,virtualAnchor.origin,virtualAnchor.destination):physical):frameFor(view.az+driftAz,clamp(view.alt+driftAlt,-89.9,89.9),isSearch()?manualRoll:0);
+ const basis=sensor?(mode==="hunt"?mapBasis(physical,virtualAnchor.origin,virtualAnchor.destination):liveAnchor?mapBasis(physical,liveAnchor.origin,liveAnchor.destination):physical):frameFor(view.az+driftAz,clamp(view.alt+driftAlt,-89.9,89.9),isSearch()?manualRoll:0);
  lastBasis=basis;
  const scale=Math.min(W,H)/(2*Math.tan(view.fov*R/2));
  const cy=isSearch()?H/2:H*.43;
@@ -426,7 +476,9 @@ function render(now){
  $("live").hidden=mode==="live"||(!found&&mode==="hunt");
  $("virtual-search").hidden=true;
  $("motion-toggle").hidden=!isSearch();
- $("motion-toggle").textContent=pan?"Phone view: off · touch":"Phone view: on";
+ $("motion-toggle").textContent=pan?"Phone view: locked":"Phone view: on";
+ $("align-phone").hidden=mode!=="live"||!liveAnchor||pan||!physical;
+ if(mode==="live")$("sky-mode").textContent=liveAnchor||pan||drag?"REAL SKY · TOUCH VIEW":"REAL SKY · APPROXIMATE";
  $("motion-toggle").setAttribute("aria-pressed",String(!pan));
  compass.hidden=!isSearch();reticle.hidden=!isSearch()||found;
  if(isSearch()){
@@ -445,7 +497,7 @@ function render(now){
    if(unavailable){
      alignedSince=0;$("virtual-search").hidden=false;
      $("status").textContent="Your star is below the horizon right now. You can search for it in the virtual sky.";
-   }else if(!sensor&&!pan){
+   }else if(!sensor&&!pan&&!drag){
      alignedSince=0;$("status").textContent="Waiting for compass · hold your phone upright, then slowly turn. Or use touch.";
    }else if(!found){
      if(error<=8){
@@ -462,7 +514,7 @@ function render(now){
        const h=Math.abs(horizontalError)>5?(horizontalError>0?"Turn right ":"Turn left ")+Math.round(Math.abs(horizontalError))+"°":"";
        const v=Math.abs(verticalError)>5?(verticalError>0?"Tilt up ":"Tilt down ")+Math.round(Math.abs(verticalError))+"°":"";
        guidance.textContent=[h,v].filter(Boolean).join(" · ");
-       $("status").textContent=pan?"Follow the arrow with your finger.":"Follow the light. Your star is waiting.";
+       $("status").textContent=pan||drag||liveAnchor?"Follow the arrow. Drag or align with your phone.":"Follow the light. Move your phone or drag the sky.";
      }
    }else{
      $("status").textContent="You found Aries. Your star is right here.";
