@@ -31,3 +31,10 @@ The static public prototype uses the fictional dedicated name Aurora. It is not 
 ## Constellation imagery
 
 Use one licensed real-sky photograph per IAU constellation, shared by all stars in that constellation, with visible attribution, source, licence and disclosure of display cropping. Aries prototype uses E. Slawik/NOIRLab/NSF/AURA/M. Zamani, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg. This photo is of the constellation region, not a verified close-up of the dedicated star. Store production images locally with a constellation-code asset manifest; verify all 88 individually before launch. Keep facts concise and specific to the actual star.
+
+
+## Permanent dedication commitment (owner-approved product requirement)
+
+LOOK UP! is intended as an ongoing service, not a limited-term campaign. A purchased dedication has no expiration or renewal fee. Each allocated star is reserved exclusively for its original dedication in the LOOK UP! registry and must never be resold or reassigned to another gift. This is an internal dedication, not ownership of the physical star or an official scientific name. The public example record remains a demo.
+
+Before accepting paid orders, implement transactional allocation and a durable non-reassignment ledger (including after deletion or anonymisation of personal data), durable backups, tested recovery, portable recipient certificate/record, continuity and migration plans, and privacy controls. Public sharing can be revoked without releasing the star back into inventory. Distinguish permanent reservation of the star from indefinite retention or publication of identifiable personal data and uninterrupted hosting guarantees. Final customer terms and privacy policy must reflect the implemented service, applicable law, and a transparent continuity plan; do not promise guaranteed eternal operation beyond the company's ability to deliver.
