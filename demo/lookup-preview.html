@@ -123,6 +123,8 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 }
 @media(prefers-reduced-motion:reduce){.light-motes{display:none!important}}
 #sheet .registry-promise{font-size:12px;line-height:1.55;color:#e4c99a;margin:12px 0 8px;border-top:1px solid #e4c99a25;padding-top:12px}
+#constellation-chart{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:auto;transform:none;filter:none}
+#hud #art-credit{font-size:9px}#hud #art-credit a{color:#c5b89e}
 </style></head>
 <body><div class="light-motes" aria-hidden="true"><i style="--x:7.0%;--y:13.0%;--s:2.5px;--c:#e9c58b;--o:0.35;--t:18s;--d:0s;--mx:-8px;--ex:-12.8px"></i><i style="--x:44.6%;--y:56.7%;--s:1.2px;--c:#fff4df;--o:0.21;--t:25s;--d:-11s;--mx:12px;--ex:19.2px"></i><i style="--x:82.3%;--y:0.4%;--s:1.2px;--c:#fff4df;--o:0.25;--t:32s;--d:-22s;--mx:-16px;--ex:-25.6px"></i><i style="--x:19.9%;--y:44.1%;--s:1.8px;--c:#e9c58b;--o:0.30;--t:22s;--d:-2s;--mx:20px;--ex:32.0px"></i><i style="--x:57.5%;--y:87.8%;--s:1.2px;--c:#fff4df;--o:0.16;--t:29s;--d:-13s;--mx:-8px;--ex:-12.8px"></i><i style="--x:95.2%;--y:31.6%;--s:1.2px;--c:#fff4df;--o:0.21;--t:19s;--d:-24s;--mx:12px;--ex:19.2px"></i><i style="--x:32.8%;--y:75.3%;--s:1.8px;--c:#e9c58b;--o:0.25;--t:26s;--d:-4s;--mx:-16px;--ex:-25.6px"></i><i style="--x:70.4%;--y:19.0%;--s:2.5px;--c:#fff4df;--o:0.35;--t:33s;--d:-15s;--mx:20px;--ex:32.0px"></i><i style="--x:8.0%;--y:62.7%;--s:1.2px;--c:#fff4df;--o:0.16;--t:23s;--d:-26s;--mx:-8px;--ex:-12.8px"></i><i style="--x:45.7%;--y:6.4%;--s:1.8px;--c:#e9c58b;--o:0.21;--t:30s;--d:-6s;--mx:12px;--ex:19.2px"></i><i style="--x:83.3%;--y:50.1%;--s:1.2px;--c:#fff4df;--o:0.25;--t:20s;--d:-17s;--mx:-16px;--ex:-25.6px"></i><i style="--x:20.9%;--y:93.8%;--s:1.2px;--c:#fff4df;--o:0.30;--t:27s;--d:-28s;--mx:20px;--ex:32.0px"></i><i style="--x:58.6%;--y:37.5%;--s:1.8px;--c:#e9c58b;--o:0.16;--t:34s;--d:-8s;--mx:-8px;--ex:-12.8px"></i><i style="--x:96.2%;--y:81.2%;--s:1.2px;--c:#fff4df;--o:0.21;--t:24s;--d:-19s;--mx:12px;--ex:19.2px"></i><i style="--x:33.8%;--y:24.9%;--s:2.5px;--c:#fff4df;--o:0.35;--t:31s;--d:-30s;--mx:-16px;--ex:-25.6px"></i><i style="--x:71.5%;--y:68.6%;--s:1.8px;--c:#e9c58b;--o:0.30;--t:21s;--d:-10s;--mx:20px;--ex:32.0px"></i><i style="--x:9.1%;--y:12.4%;--s:1.2px;--c:#fff4df;--o:0.16;--t:28s;--d:-21s;--mx:-8px;--ex:-12.8px"></i><i style="--x:46.7%;--y:56.1%;--s:1.2px;--c:#fff4df;--o:0.21;--t:18s;--d:-1s;--mx:12px;--ex:19.2px"></i><i style="--x:84.3%;--y:99.8%;--s:1.8px;--c:#e9c58b;--o:0.25;--t:25s;--d:-12s;--mx:-16px;--ex:-25.6px"></i><i style="--x:22.0%;--y:43.5%;--s:1.2px;--c:#fff4df;--o:0.30;--t:32s;--d:-23s;--mx:20px;--ex:32.0px"></i><i style="--x:59.6%;--y:87.2%;--s:1.2px;--c:#fff4df;--o:0.16;--t:22s;--d:-3s;--mx:-8px;--ex:-12.8px"></i><i style="--x:97.2%;--y:30.9%;--s:2.5px;--c:#e9c58b;--o:0.35;--t:29s;--d:-14s;--mx:12px;--ex:19.2px"></i><i style="--x:34.9%;--y:74.6%;--s:1.2px;--c:#fff4df;--o:0.25;--t:19s;--d:-25s;--mx:-16px;--ex:-25.6px"></i><i style="--x:72.5%;--y:18.3%;--s:1.2px;--c:#fff4df;--o:0.30;--t:26s;--d:-5s;--mx:20px;--ex:32.0px"></i></div>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
@@ -153,13 +155,32 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 <p>One real star. One name. A dedication made to last forever in the LOOK UP! registry.</p><button class="primary" id="start">Find my star <span aria-hidden="true">↗</span></button><button id="virtual">Explore the sky by touch</button>
 <p class="muted">Your location stays on your device. Move your phone or explore by touch.</p></div></div></div>
 <div id="bottom-gradient" hidden aria-hidden="true"></div><div id="compass" hidden></div><div id="reticle" hidden><div id="direction" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5 L39 38 L24 29 L9 38 Z" fill="#e5ca94" stroke="#f8e4bc" stroke-width=".8" stroke-linejoin="round"/></svg></div><p id="guidance"></p></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="true">Phone view: on</button><button id="sound-toggle" aria-pressed="true">Sound: on</button><button id="align-phone" hidden>Align with phone</button></div>
-<div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Explore beyond the horizon</button></div><small>Sky atlas · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
-<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your LOOK UP! dedication</div><h2>Aurora</h2><p class="star-intro">There it is. Your name, forever linked to a real star in the LOOK UP! registry.</p><div class="registry-record"><div class="registry-top"><span class="registry-seal" aria-hidden="true">✦</span><div><div class="eyebrow">LOOK UP! · dedication registry</div><strong>Your name, among the stars. Forever.</strong></div></div><dl><dt>Dedicated name</dt><dd>Aurora</dd><dt>Record number</dt><dd>LU-DEMO-000001</dd><dt>Astronomical identity</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Dedication term</dt><dd>Permanent</dd></dl><p class="registry-promise">One dedication. No expiry. No renewal fees. Never reassigned to another gift.</p><small>Example dedication record · preview</small></div><details><summary>Explore the astronomical record</summary><dl><dt>Hipparcos identifier</dt><dd>HIP 15549</dd><dt>HD identifier</dt><dd>20644</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><small><a href="https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/hipparcos.html" target="_blank" rel="noopener noreferrer">Hipparcos catalogue · NASA HEASARC</a> · <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+15549" target="_blank" rel="noopener noreferrer">View this star in SIMBAD</a></small></details><figure class="constellation-photo"><div class="constellation-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg/960px-Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Astrophotograph of the real sky in the constellation Aries"><div class="photo-label"><span>THE NIGHT SKY</span><strong>Aries</strong></div></div><figcaption>Real sky photograph · <a href="https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg" target="_blank" rel="noopener noreferrer">E. Slawik/NOIRLab/NSF/AURA/M. Zamani</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · cropped for display</figcaption></figure><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>Aurora is an orange giant. Its light has travelled for hundreds of years to reach us.</p><small><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+20644" target="_blank" rel="noopener noreferrer">SIMBAD star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · about stars</a></small></div><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><small>Example private message · never shared</small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>The dedicated name is part of the LOOK UP! gift registry, separate from the star’s scientific catalogue designation. This preview shows an example record.</p></section>
+<div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Explore beyond the horizon</button></div><small>Sky atlas · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a><span id="art-credit" hidden> · <a href="#" target="_blank" rel="noopener">Johan Meuris / Stellarium</a> · <a href="https://artlibre.org/licence/lal/en/" target="_blank" rel="noopener">Free Art License</a> (gold tint)<span class="art-shared"></span></span></small></div>
+<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your LOOK UP! dedication</div><h2>Aurora</h2><p class="star-intro">There it is. Your name, forever linked to a real star in the LOOK UP! registry.</p><div class="registry-record"><div class="registry-top"><span class="registry-seal" aria-hidden="true">✦</span><div><div class="eyebrow">LOOK UP! · dedication registry</div><strong>Your name, among the stars. Forever.</strong></div></div><dl><dt>Dedicated name</dt><dd>Aurora</dd><dt>Record number</dt><dd>LU-DEMO-000001</dd><dt>Astronomical identity</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Dedication term</dt><dd>Permanent</dd></dl><p class="registry-promise">One dedication. No expiry. No renewal fees. Never reassigned to another gift.</p><small>Example dedication record · preview</small></div><details><summary>Explore the astronomical record</summary><dl><dt>Hipparcos identifier</dt><dd>HIP 15549</dd><dt>HD identifier</dt><dd>20644</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><small><a href="https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/hipparcos.html" target="_blank" rel="noopener noreferrer">Hipparcos catalogue · NASA HEASARC</a> · <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+15549" target="_blank" rel="noopener noreferrer">View this star in SIMBAD</a></small></details><figure class="constellation-photo"><div class="constellation-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg/960px-Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Astrophotograph of the real sky in the constellation Aries"><canvas id="constellation-chart" width="640" height="400" hidden aria-label="Catalogue-based star atlas"></canvas><div class="photo-label"><span>THE NIGHT SKY</span><strong>Aries</strong></div></div><figcaption>Real sky photograph · <a href="https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg" target="_blank" rel="noopener noreferrer">E. Slawik/NOIRLab/NSF/AURA/M. Zamani</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · cropped for display</figcaption></figure><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>Aurora is an orange giant. Its light has travelled for hundreds of years to reach us.</p><small><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+20644" target="_blank" rel="noopener noreferrer">SIMBAD star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · about stars</a></small></div><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><small>Example private message · never shared</small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>The dedicated name is part of the LOOK UP! gift registry, separate from the star’s scientific catalogue designation. This preview shows an example record.</p></section>
+<script src="./lookup-constellations.js?v=18"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("sky"),ctx=canvas.getContext("2d");
-const R=Math.PI/180,D=180/Math.PI,target=[50.084835,29.048458],centre=[39.5,24.5];
-const ramArt=new Image();ramArt.src="./lookup-aries.svg?v=10";
+const manifest=window.LOOKUP_CONSTELLATIONS,query=new URLSearchParams(location.search),requested=query.get("constellation")||"Ari";
+const code=Object.hasOwn(manifest,requested)?requested:"Ari",gift=manifest[code],dedicatedName="Aurora",R=Math.PI/180,D=180/Math.PI,target=[gift.ra,gift.dec],centre=gift.centre;
+const isAries=code==="Ari",ramArt=new Image();if(!gift.art.local)ramArt.crossOrigin="anonymous";
+let tintedArt=null;
+ramArt.onload=()=>{if(gift.art.local)return;try{const c=document.createElement("canvas");c.width=ramArt.naturalWidth;c.height=ramArt.naturalHeight;const g=c.getContext("2d");g.drawImage(ramArt,0,0);g.globalCompositeOperation="source-atop";g.fillStyle="rgba(225,193,134,.38)";g.fillRect(0,0,c.width,c.height);tintedArt=c;}catch{}};
+ramArt.src=gift.art.url;
+function setText(sel,value){const el=document.querySelector(sel);if(el)el.textContent=value;}
+setText("#target span",dedicatedName);setText("#constellation-hit",gift.name.toUpperCase());$("constellation-hit").setAttribute("aria-label","Reveal "+gift.name);
+setText("#gift-reveal .gift-kicker","This is for you, "+dedicatedName);setText("#sheet h2",dedicatedName);
+const reg=$("sheet").querySelector(".registry-record dl").querySelectorAll("dd");reg[0].textContent=dedicatedName;reg[1].textContent="LU-DEMO-"+code.toUpperCase()+"-01";reg[2].textContent="HIP "+gift.hip;reg[3].textContent=gift.name;
+const detail=$("sheet").querySelector("details dl"),dd=detail.querySelectorAll("dd");dd[0].textContent="HIP "+gift.hip;
+if(gift.hd)dd[1].textContent=gift.hd;else{dd[1].previousElementSibling.remove();dd[1].remove();}
+dd[2].textContent=gift.name;dd[3].textContent=gift.ra.toFixed(4)+"°";dd[4].textContent=gift.dec.toFixed(4)+"°";dd[5].textContent=Number(gift.mag).toFixed(2);
+for(const a of $("sheet").querySelectorAll('a[href*="simbad"]'))a.href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+"+gift.hip;
+$("fact").querySelector("p").textContent=gift.starFact||gift.name+" is traditionally represented as "+gift.meaning.toLowerCase()+". Your star is a real point of light in this region of the sky.";
+const photo=$("sheet").querySelector(".constellation-photo img"),photoCaption=$("sheet").querySelector(".constellation-photo figcaption"),photoLabel=$("sheet").querySelector(".photo-label span");
+photo.alt="Night sky in "+gift.name;setText(".photo-label strong",gift.name);
+if(!isAries){photo.removeAttribute("src");photoCaption.querySelector("a").href=gift.photo.source;photoCaption.hidden=true;photoLabel.textContent="THE NIGHT SKY";photo.onload=()=>{photoCaption.hidden=false;};photo.onerror=()=>{photo.onerror=null;photo.hidden=true;$("constellation-chart").hidden=false;photoLabel.textContent="STAR ATLAS";photoCaption.hidden=true;};photo.src=gift.photo.url;}
+const credit=$("art-credit");if(!isAries){credit.hidden=false;credit.querySelector("a").href=gift.art.original;credit.querySelector(".art-shared").textContent=gift.art.shared?" · shared traditional figure":"";}
+
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+180)%360+360)%360-180;
 let stars=[],lines=[],names=[],ready=false,mode="intro",started=false,locationData=null,motion=null,motionTime=0,alphaOffset=null,lastAbsolute=false;
 let view={az:0,alt:15,fov:65},from={...view},goal={...view},transition=0,art=0,artFrom=0,artGoal=0;
@@ -257,7 +278,7 @@ function setMode(next){
      view={az:wrap(sidereal()-hour),alt:dec*D,fov:view.fov};
    }
    from={...view};artFrom=art;transition=performance.now();artGoal=next==="wide"?1:0;manualRoll=0;
-   goal=next==="near"?{az:target[0],alt:target[1],fov:26}:{az:centre[0],alt:centre[1],fov:54};
+   goal=next==="near"?{az:target[0],alt:target[1],fov:26}:{az:centre[0],alt:centre[1],fov:gift.wideFov};
  }
  mode=next;refreshScene();
  $("sky-mode").textContent=next==="live"?"LIVE SKY · APPROXIMATE":next==="hunt"?"SKY EXPLORATION":"YOUR STAR";
@@ -393,11 +414,11 @@ function zoomSound(inward){
 }
 // Production must replace this demo URL with a separate server-issued, revocable public token.
 // Never derive a public link from a private gift URL or include private dedication data.
-const PUBLIC_DEMO_URL=new URL("./lookup-public-demo.html",location.href).href;
+const publicURL=new URL("./lookup-public-demo.html",location.href);publicURL.searchParams.set("constellation",code);const PUBLIC_DEMO_URL=publicURL.href;
 const INSTAGRAM_HANDLE=""; // Set only when the official handle is confirmed.
 let storyFile=null,storyUrl=null,storyBusy=false;
 async function sharePublicLink(){
- const data={title:"Aurora · A gift written in the stars",text:"I received a star in the sky named Aurora! Discover my star with LOOK UP!",url:PUBLIC_DEMO_URL};
+ const data={title:dedicatedName+" · A gift written in the stars",text:"I received a star in the sky named "+dedicatedName+"! Discover my star with LOOK UP!",url:PUBLIC_DEMO_URL};
  try{
  if(navigator.share){await navigator.share(data);return;}
  if(navigator.clipboard){await navigator.clipboard.writeText(PUBLIC_DEMO_URL);$("share-status").textContent="Public demo link copied.";return;}
@@ -423,10 +444,10 @@ function makeStory(){
  textAt(c,"L O O K  U P !",540,170,38,"#e4c891");
  textAt(c,"I received a star",540,1390,75,"#f7ead2","Georgia");
  textAt(c,"in the sky.",540,1474,75,"#f7ead2","Georgia");
- textAt(c,"AURORA  ·  ARIES",540,1565,34,"#dec695");
- textAt(c,"HIP 15549 · LOOK UP! dedication",540,1635,31,"#c9d2e4");
+ textAt(c,dedicatedName.toUpperCase()+"  ·  "+gift.name.toUpperCase(),540,1565,34,"#dec695");
+ textAt(c,"HIP "+gift.hip+" · LOOK UP! dedication",540,1635,31,"#c9d2e4");
  textAt(c,INSTAGRAM_HANDLE||"LOOKUPGIFT.COM",540,1740,32,"#dec695");
- textAt(c,"Gift preview",540,1800,24,"#a7afbf");
+ textAt(c,"Gift preview",540,1800,24,"#a7afbf");if(!isAries){textAt(c,"Art: Johan Meuris / Stellarium · Free Art License · tinted",540,1840,19,"#a7afbf");textAt(c,"artlibre.org/licence/lal/en/ · johanmeuris.eu",540,1870,19,"#a7afbf");}
  out.toBlob(blob=>{
    storyBusy=false;if(!blob){$("share-status").textContent="Could not create image.";return;}
    if(storyUrl)URL.revokeObjectURL(storyUrl);
@@ -488,32 +509,32 @@ function render(now){
  }
  function inside(p,m=0){return p&&p[0]>=-m&&p[0]<=W+m&&p[1]>=-m&&p[1]<=H+m}
  const bg=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,Math.max(W,H)*.8);bg.addColorStop(0,"#0b1221");bg.addColorStop(.42,"#080e1b");bg.addColorStop(.75,"#050912");bg.addColorStop(1,"#03050b");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- for(const s of scene){if(s.m>6||(found&&String(s.id)==="15549"))continue;let p=project(s.v);if(!inside(p,8))continue;
+ for(const s of scene){if(s.m>6||(found&&String(s.id)===String(gift.hip)))continue;let p=project(s.v);if(!inside(p,8))continue;
  const radius=Math.max(.42,2.3-s.m*.31),alpha=clamp(1.02-s.m*.115,.22,.98);
  if(s.m<2.4){const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],radius*4.5);g.addColorStop(0,"#f4e7cc55");g.addColorStop(1,"#f4e7cc00");ctx.fillStyle=g;ctx.fillRect(p[0]-radius*4.5,p[1]-radius*4.5,radius*9,radius*9);}
  ctx.fillStyle="rgba(228,237,255,"+alpha+")";ctx.beginPath();ctx.arc(p[0],p[1],radius,0,Math.PI*2);ctx.fill()}
  if(mode!=="near"||art>.02){
- for(const f of lineScene){if(!isSearch()&&f.id!=="Ari")continue;ctx.strokeStyle=f.id==="Ari"&&found?"#e5c58d":"#91a1be";ctx.lineWidth=f.id==="Ari"&&found?1.2:.65;ctx.globalAlpha=(f.id==="Ari"&&found?.7:.26)*(isSearch()?1:art);for(const path of f.paths){ctx.beginPath();let moving=false;for(const v of path){const p=project(v);if(!inside(p,80)){moving=false;continue}if(!moving){ctx.moveTo(...p);moving=true}else ctx.lineTo(...p)}ctx.stroke()}ctx.globalAlpha=1}
- for(const n of nameScene){if(!isSearch()||(n.id==="Ari"&&found))continue;const p=project(n.v);if(inside(p,10)){ctx.font="10px system-ui";ctx.textAlign="center";ctx.fillStyle="#8998b0";ctx.fillText(n.name.toUpperCase(),p[0],p[1]-12)}}
+ for(const f of lineScene){if(!isSearch()&&f.id!==code)continue;ctx.strokeStyle=f.id===code&&found?"#e5c58d":"#91a1be";ctx.lineWidth=f.id===code&&found?1.2:.65;ctx.globalAlpha=(f.id===code&&found?.7:.26)*(isSearch()?1:art);for(const path of f.paths){ctx.beginPath();let moving=false;for(const v of path){const p=project(v);if(!inside(p,80)){moving=false;continue}if(!moving){ctx.moveTo(...p);moving=true}else ctx.lineTo(...p)}ctx.stroke()}ctx.globalAlpha=1}
+ for(const n of nameScene){if(!isSearch()||(n.id===code&&found))continue;const p=project(n.v);if(inside(p,10)){ctx.font="10px system-ui";ctx.textAlign="center";ctx.fillStyle="#8998b0";ctx.fillText(n.name.toUpperCase(),p[0],p[1]-12)}}
  }
  if(art>.01&&found){
-   const f=lineScene.find(x=>x.id==="Ari");const pts=f?f.paths[0].map(project):[];
+   const paths=lineScene.filter(x=>x.id===code).flatMap(x=>x.paths);const pts=paths.flatMap(path=>path.map(project)).filter(p=>inside(p,Math.max(W,H)*.35));
    if(pts.length&&pts.every(Boolean)){
      const minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0])),minY=Math.min(...pts.map(p=>p[1])),maxY=Math.max(...pts.map(p=>p[1]));
      const first=pts[0],last=pts[pts.length-1],extent=Math.hypot(first[0]-last[0],first[1]-last[1]);
-     const width=Math.min(W*.93,H*.78,Math.max(100,extent*2.5)),height=width*510/720;
+     const width=Math.min(W*.93,H*.78,Math.max(120,extent*2.5,maxX-minX,maxY-minY)),height=width*(gift.art.local?510/720:ramArt.naturalHeight/Math.max(1,ramArt.naturalWidth));
      let angle=Math.atan2(first[1]-last[1],first[0]-last[0]);
-     ctx.save();ctx.translate((minX+maxX)/2,(minY+maxY)/2+height*.10);ctx.rotate(angle);ctx.globalAlpha=.89*art;
-     if(ramArt.complete&&ramArt.naturalWidth>0)ctx.drawImage(ramArt,-width/2,-height/2,width,height);
+     ctx.save();ctx.translate((minX+maxX)/2,(minY+maxY)/2+height*.10);ctx.rotate(isAries?angle:0);ctx.globalAlpha=.89*art;
+     if(ramArt.complete&&ramArt.naturalWidth>0)ctx.drawImage(tintedArt||ramArt,-width/2,-height/2,width,height);
      ctx.restore();
      // Keep the catalogue linework legible over the artwork.
      ctx.save();ctx.strokeStyle="#f2dba9";ctx.lineWidth=1.05;ctx.globalAlpha=.55+(.25*(1-art));ctx.beginPath();
-     pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();
+     for(const path of paths){let moving=false;for(const v of path){const p=project(v);if(!inside(p,80)){moving=false;continue;}if(moving)ctx.lineTo(...p);else{ctx.moveTo(...p);moving=true;}}}ctx.stroke();
      for(const p of pts){ctx.fillStyle="#fff1ca";ctx.beginPath();ctx.arc(p[0],p[1],1.7,0,Math.PI*2);ctx.fill();}
      ctx.restore();
    }
  }
- const ari=nameScene.find(n=>n.id==="Ari"),ap=ari?project(ari.v):null;
+ const ari={v:mode==="live"&&locationData?horizontal(centre[0],centre[1],sidereal(),locationData.latitude):vector(centre[0],centre[1])},ap=project(ari.v);
  const hit=$("constellation-hit");
  hit.style.display=started&&found&&isSearch()&&inside(ap,-30)?"block":"none";
  if(ap){hit.style.left=ap[0]+"px";hit.style.top=(ap[1]-20)+"px";}
@@ -570,13 +591,19 @@ function render(now){
        $("status").textContent=pan||drag||liveAnchor?"Follow the arrow. Drag or align with your phone.":"Follow the light. Move your phone or drag the sky.";
      }
    }else{
-     $("status").textContent="You found Aries. Your star is right here.";
+     $("status").textContent="You found "+gift.name+". Your star is right here.";
    }
  }else{
-   $("status").textContent=mode==="wide"?"Among all these stars, one is for you.":"Aurora. A little light, just for you.";
+   $("status").textContent=mode==="wide"?"Among all these stars, one is for you.":dedicatedName+". A little light, just for you.";
  }
  }
 }
-Promise.all(["stars.6.json","constellations.lines.json","constellations.json"].map(f=>fetch("../data/"+f).then(r=>{if(!r.ok)throw Error(f);return r.json()}))).then(a=>{stars=a[0].features;lines=a[1].features;names=a[2].features;ready=true;refreshScene();$("status").textContent="Your sky is ready."}).catch(()=>{$("status").textContent="Catalogue could not load. Reload to try again."});
+function drawConstellationChart(){
+ const c=$("constellation-chart"),g=c.getContext("2d"),w=c.width,h=c.height,b=frameFor(centre[0],centre[1]),scale=Math.min(w,h)/(2*Math.tan(gift.wideFov*R/2));
+ const p=co=>{const v=vector(co[0],co[1]),z=dot(v,b.forward);return z>.08?[w/2+scale*dot(v,b.right)/z,h*.45-scale*dot(v,b.up)/z]:null;};
+ g.fillStyle="#060a12";g.fillRect(0,0,w,h);for(const st of stars){const q=p(st.geometry.coordinates);if(!q)continue;g.fillStyle="#dfe8f8";g.globalAlpha=clamp(1-Number(st.properties.mag)*.115,.2,.95);g.beginPath();g.arc(q[0],q[1],Math.max(.55,2-Number(st.properties.mag)*.25),0,2*Math.PI);g.fill();}
+ g.globalAlpha=.7;g.strokeStyle="#e4c99a";g.lineWidth=1;for(const f of lines.filter(x=>x.id===code)){for(const path of f.geometry.coordinates){g.beginPath();let moved=false;for(const co of path){const q=p(co);if(!q){moved=false;continue;}if(moved)g.lineTo(...q);else{g.moveTo(...q);moved=true;}}g.stroke();}}g.globalAlpha=1;
+}
+Promise.all(["stars.6.json","constellations.lines.json","constellations.json"].map(f=>fetch("../data/"+f).then(r=>{if(!r.ok)throw Error(f);return r.json()}))).then(a=>{stars=a[0].features;lines=a[1].features;names=a[2].features;ready=true;refreshScene();drawConstellationChart();$("status").textContent="Your sky is ready."}).catch(()=>{$("status").textContent="Catalogue could not load. Reload to try again."});
 render(performance.now());
 </script></body></html>
