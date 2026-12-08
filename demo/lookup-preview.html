@@ -332,7 +332,7 @@ function setMode(next){
  if(next==="live"||next==="hunt"){
    drag=null;
    if(next==="live"&&!lastAbsolute&&alphaOffset===null){motion=null;motionTime=0;}
-   found=false;alignedSince=0;pan=!motionAllowed;searchNotice="";virtualAnchor=null;liveAnchor=null;manualRoll=0;
+   found=false;alignedSince=0;lastUi=0;lastBasis=null;pan=!motionAllowed;searchNotice="";virtualAnchor=null;liveAnchor=null;manualRoll=0;
    view={az:next==="hunt"?wrap(centre[0]-55):0,alt:next==="hunt"?clamp(centre[1]*.6,-55,55):15,fov:65};
    if(next==="live"&&motion&&Date.now()-motionTime<2500){
      view.az=Math.atan2(motion.forward[0],motion.forward[1])*D;
@@ -448,7 +448,9 @@ function scheduleCelestialPad(){
 
 /* Original nostalgic analogue-style score. No sampled music or borrowed melody.
    The existing celestial score remains available with ?soundtrack=celestial. */
-const soundtrack=new URLSearchParams(location.search).get("soundtrack")==="celestial"?"celestial":"retro";
+const requestedSoundtrack=query.get("soundtrack");
+const soundtrack=requestedSoundtrack==="celestial"?"celestial":requestedSoundtrack==="retro"?"retro":"retro-slow",retroSlow=soundtrack==="retro-slow",retroActive=soundtrack!=="celestial";
+const soundtrackLabel=retroSlow?"Retro slow":retroActive?"Retro":"Celestial";
 let retroBus=null,retroWave=null,retroNext=0,retroIndex=0;
 const retroProgression=[
  {pad:[50,57,61,64,66],keys:[69,73,76,78]},
@@ -493,13 +495,15 @@ function scheduleRetroScore(){
  if(retroNext<now-.25)retroNext=now+.05;
  if(retroNext>now+.4)return;
  const t=Math.max(now+.025,retroNext),chord=retroProgression[retroIndex%retroProgression.length],section=retroIndex++;
- chord.pad.forEach((n,i)=>retroVoice(n,t+i*.05,[.075,.055,.04,.035,.025][i],.85,3.4,2.7));
+ chord.pad.forEach((n,i)=>retroVoice(n,t+i*.05,[.075,.055,.04,.035,.025][i],retroSlow?1.5:.85,retroSlow?6.2:3.4,retroSlow?4.8:2.7));
  // Distinct, gently repeating analogue keyboard sequence with melodic variations.
  const pattern=section%2===0?[0,2,1,3,2,1,0,2,3,1,2,0]:[1,3,2,0,1,2,3,2,1,0,2,1];
- const step=6.4/pattern.length;
- pattern.forEach((n,i)=>retroVoice(chord.keys[n]-12,t+.035+i*step,i%4===0?.19:.125,.025,.17,.66,true));
- if(section%2===1)retroVoice(chord.keys[3],t+3.2,.085,.35,.7,2.2);
- retroNext=t+6.4;
+ const chordDuration=retroSlow?10.8:6.4;
+ const chosenPattern=retroSlow?(section%2===0?[0,2,1,3,2,1,0,2]:[1,3,2,0,1,2,3,1]):pattern;
+ const step=chordDuration/chosenPattern.length;
+ chosenPattern.forEach((n,i)=>retroVoice(chord.keys[n]-12,t+.035+i*step,retroSlow?(i%4===0?.165:.112):(i%4===0?.19:.125),.025,retroSlow?.35:.17,retroSlow?1.25:.66,true));
+ if(section%2===1)retroVoice(chord.keys[3],t+chordDuration*.5,.085,.35,.7,2.2);
+ retroNext=t+chordDuration;
 }
 
 async function toggleSound(force){
@@ -509,20 +513,20 @@ async function toggleSound(force){
  if(!audio){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Audio not supported");
    audio=new AC();audioGain=audio.createGain();audioGain.gain.value=0;audioGain.connect(audio.destination);
-   if(soundtrack==="retro")createRetroScore();else createCelestialPad();
+   if(retroActive)createRetroScore();else createCelestialPad();
 
  }
  if(audio.state!=="running")await audio.resume();
  soundOn=next;const t=audio.currentTime;
- audioGain.gain.cancelScheduledValues(t);audioGain.gain.setTargetAtTime(soundOn?(soundtrack==="retro"?.085:.065):0,t,.35);
- if(soundOn&&soundtrack==="retro")scheduleRetroScore();
- for(const id of ["sound-toggle","intro-audio"]){$(id).textContent=(soundtrack==="retro"?"Retro":"Celestial")+": "+(soundOn?"on":"off");$(id).setAttribute("aria-pressed",String(soundOn));}
+ audioGain.gain.cancelScheduledValues(t);audioGain.gain.setTargetAtTime(soundOn?(retroActive?.085:.065):0,t,.35);
+ if(soundOn&&retroActive)scheduleRetroScore();
+ for(const id of ["sound-toggle","intro-audio"]){$(id).textContent=soundtrackLabel+": "+(soundOn?"on":"off");$(id).setAttribute("aria-pressed",String(soundOn));}
  }catch{soundOn=false;for(const id of ["sound-toggle","intro-audio"]){$(id).textContent="Sound unavailable";$(id).setAttribute("aria-pressed","false");}}
  finally{audioBusy=false;}
 }
 $("sound-toggle").onclick=()=>toggleSound();
 $("intro-audio").onclick=()=>toggleSound();
-for(const id of ["sound-toggle","intro-audio"])$(id).textContent=(soundtrack==="retro"?"Retro":"Celestial")+": on";
+for(const id of ["sound-toggle","intro-audio"])$(id).textContent=soundtrackLabel+": on";
 function discoveryChime(){
  if(!soundOn||!audio||audio.state!=="running")return;
  const t=audio.currentTime;
@@ -615,7 +619,7 @@ window.addEventListener("resize",resize);resize();
 // Perspective projection: camera at the centre of the celestial sphere.
 function render(now){
  frame=requestAnimationFrame(render);if(!W||!H)return;
- if(soundtrack==="retro")scheduleRetroScore();else scheduleCelestialPad();
+ if(retroActive)scheduleRetroScore();else scheduleCelestialPad();
  if(Date.now()-lastClock>2000&&ready)refreshScene();
  if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1){transition=0;if(openDetailsAfterZoom&&mode==="near"){openDetailsAfterZoom=false;showDetails();}}}
  const physical=freshMotion();
@@ -686,7 +690,7 @@ function render(now){
  const p=project(targetVec),visible=inside(p,8);
  $("target").style.display=visible&&started&&found?"block":"none";
  if(visible){$("target").style.left=p[0]+"px";$("target").style.top=p[1]+"px";}
- if(started&&ready&&now-lastUi>70){
+ if(started&&targetVec&&now-lastUi>70){
  lastUi=now;
  const direction=$("direction"),guidance=$("guidance"),compass=$("compass"),reticle=$("reticle");
  direction.style.display="none";guidance.textContent="";
@@ -716,10 +720,9 @@ function render(now){
    if(unavailable){
      alignedSince=0;$("virtual-search").hidden=false;
      $("status").textContent="Your star is below your horizon right now. Explore its position in the sky atlas.";
-   }else if(!sensor&&!pan&&!drag){
-     alignedSince=0;$("status").textContent="Waiting for compass · hold your phone upright, then slowly turn. Or use touch.";
    }else if(!found){
-     if(error<=8){
+     const awaitingCompass=!sensor&&!pan&&!drag;
+     if(error<=8&&ready&&!awaitingCompass){
        if(!alignedSince)alignedSince=now;
        $("status").textContent="You’re almost there.";
        guidance.textContent="Hold still for a moment…";
@@ -732,8 +735,8 @@ function render(now){
        direction.style.transform="rotate("+arrowAngle+"deg)";
        const h=Math.abs(horizontalError)>5?(horizontalError>0?"Turn right ":"Turn left ")+Math.round(Math.abs(horizontalError))+"°":"";
        const v=Math.abs(verticalError)>5?(verticalError>0?"Tilt up ":"Tilt down ")+Math.round(Math.abs(verticalError))+"°":"";
-       guidance.textContent=[h,v].filter(Boolean).join(" · ");
-       $("status").textContent=pan||drag||liveAnchor?"Follow the arrow. Drag or align with your phone.":"Follow the light. Move your phone or drag the sky.";
+       guidance.textContent=[h,v].filter(Boolean).join(" · ")||"Keep your view steady";
+       $("status").textContent=awaitingCompass?"Compass starting · follow the preview arrow or drag to explore.":!ready?"Loading your sky…":pan||drag||liveAnchor?"Follow the arrow. Drag or align with your phone.":"Follow the light. Move your phone or drag the sky.";
      }
    }else{
      $("status").textContent="You found "+gift.name+". Your star is right here.";
