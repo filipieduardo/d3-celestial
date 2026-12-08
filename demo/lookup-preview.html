@@ -107,10 +107,13 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 #sheet .constellation-photo figcaption{font-size:9px;line-height:1.5;color:#aab4c4;margin-top:6px}
 #sheet .constellation-photo figcaption a{color:#c6c8ce}
 #sheet .fact-card{margin-top:12px}
+#sheet .registry-record{margin:17px 0;padding:17px;border:1px solid #e4c99a55;border-radius:15px;background:linear-gradient(130deg,#b89a6020,#ffffff03);color:#f6e8cb}
+.registry-top{display:flex;align-items:center;gap:12px}.registry-seal{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #e4c99a88;border-radius:50%;color:#e4c99a;font-size:23px}.registry-top strong{font:400 19px/1.35 var(--serif);display:block;margin-top:4px}
+#sheet .registry-record dl{margin:17px 0 7px;gap:10px}#sheet .registry-record dd{font-weight:600;color:#f1dbb4}#sheet .registry-record small{font-size:10px;color:#aab4c4}
 </style></head>
 <body>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
-<header><div class="brand">LOOK UP!</div><div id="sky-mode">VIRTUAL SKY</div></header>
+<header><div class="brand">LOOK UP!</div><div id="sky-mode">YOUR NIGHT SKY</div></header>
 <button id="target" aria-label="Open star details"><span>Aurora</span></button><button id="constellation-hit" aria-label="Reveal Aries">ARIES ♈</button>
 <div id="intro"><button id="intro-audio" aria-pressed="true">Sound: on</button><div class="introinner">
 <div class="gift-brand">LOOK UP!</div>
@@ -131,14 +134,14 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 <div class="gift-kicker">A gift, just for you</div><h1>There's something<br>up there <em class="gift-name">for you.</em></h1>
 <p>Someone was thinking of you and wanted to give you something a little different.</p>
 <button class="primary" id="open-gift">Open your gift <span aria-hidden="true">✧</span></button>
-<p class="muted">A personal gift experience · demonstration</p></div>
-<div id="gift-reveal" hidden><div class="gift-kicker">This is for you, Aurora</div><h1 class="note-heading">A real star,<br><em class="gift-name">dedicated to you.</em></h1>
+<p class="muted">A personal gift experience · preview</p></div>
+<div id="gift-reveal" hidden><div class="gift-kicker">This is for you, Aurora</div><h1 class="note-heading">A real star,<br><em class="gift-name">with your name.</em></h1>
 <div id="gift-note"><div class="note-label">A message just for you</div><p>Whenever you look up, I hope this little light reminds you how much you mean to me.</p><div class="note-signature">With love · example gift message</div></div>
-<p>Ready to find your star?</p><button class="primary" id="start">Find my star <span aria-hidden="true">↗</span></button><button id="virtual">Explore without location</button>
+<p>Your name belongs in the LOOK UP! dedication registry, alongside a real star in the sky.</p><button class="primary" id="start">Find my star <span aria-hidden="true">↗</span></button><button id="virtual">Explore the sky by touch</button>
 <p class="muted">Your location stays on your device. Move your phone or explore by touch.</p></div></div></div>
 <div id="bottom-gradient" hidden aria-hidden="true"></div><div id="compass" hidden></div><div id="reticle" hidden><div id="direction" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5 L39 38 L24 29 L9 38 Z" fill="#e5ca94" stroke="#f8e4bc" stroke-width=".8" stroke-linejoin="round"/></svg></div><p id="guidance"></p></div><div id="experience-tools" hidden><button id="motion-toggle" aria-pressed="true">Phone view: on</button><button id="sound-toggle" aria-pressed="true">Sound: on</button><button id="align-phone" hidden>Align with phone</button></div>
-<div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Search virtually</button></div><small>Virtual zoom is artistic · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
-<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your star · demonstration</div><h2>Aurora</h2><p class="star-intro">There it is. A little light in the universe, dedicated to you.</p><div class="eyebrow">Your star lives in the constellation Aries</div><details><summary>Explore the real star</summary><dl><dt>Catalogue</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl></details><figure class="constellation-photo"><div class="constellation-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg/960px-Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Astrophotograph of the real sky in the constellation Aries"><div class="photo-label"><span>THE NIGHT SKY</span><strong>Aries</strong></div></div><figcaption>Real sky photograph · <a href="https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg" target="_blank" rel="noopener noreferrer">E. Slawik/NOIRLab/NSF/AURA/M. Zamani</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · cropped for display</figcaption></figure><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>Aurora is an orange giant. Its light has travelled for hundreds of years to reach us.</p><small><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+20644" target="_blank" rel="noopener noreferrer">SIMBAD star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · about stars</a></small></div><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><small>Example private message · never shared</small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>Preview with fictional gift details. The star is real; the dedication and visual glow are symbolic.</p></section>
+<div id="hud" hidden><p id="status">Loading the sky…</p><div id="buttons"><button id="wide" hidden>See my constellation</button><button id="near" hidden>Meet my star</button><button id="live" hidden>Find it again</button><button id="virtual-search" hidden>Explore beyond the horizon</button></div><small>Sky atlas · <a href="../LICENSE">D3-Celestial · Olaf Frohn</a></small></div>
+<section id="sheet" hidden><button id="dismiss">Close</button><div class="eyebrow">Your LOOK UP! dedication</div><h2>Aurora</h2><p class="star-intro">There it is. A real star, with a dedication in your name.</p><div class="registry-record"><div class="registry-top"><span class="registry-seal" aria-hidden="true">✦</span><div><div class="eyebrow">LOOK UP! · dedication registry</div><strong>Your name, among the stars.</strong></div></div><dl><dt>Dedicated name</dt><dd>Aurora</dd><dt>Record number</dt><dd>LU-DEMO-000001</dd><dt>Astronomical identity</dt><dd>HIP 15549</dd><dt>Constellation</dt><dd>Aries</dd></dl><small>Example dedication record · preview</small></div><details><summary>Explore the astronomical record</summary><dl><dt>Hipparcos identifier</dt><dd>HIP 15549</dd><dt>HD identifier</dt><dd>20644</dd><dt>Constellation</dt><dd>Aries</dd><dt>Right ascension</dt><dd>50.084835°</dd><dt>Declination</dt><dd>+29.048458°</dd><dt>Apparent magnitude</dt><dd>4.47</dd></dl><small><a href="https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/hipparcos.html" target="_blank" rel="noopener noreferrer">Hipparcos catalogue · NASA HEASARC</a> · <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+15549" target="_blank" rel="noopener noreferrer">View this star in SIMBAD</a></small></details><figure class="constellation-photo"><div class="constellation-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg/960px-Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_%28aries%29.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Astrophotograph of the real sky in the constellation Aries"><div class="photo-label"><span>THE NIGHT SKY</span><strong>Aries</strong></div></div><figcaption>Real sky photograph · <a href="https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg" target="_blank" rel="noopener noreferrer">E. Slawik/NOIRLab/NSF/AURA/M. Zamani</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · cropped for display</figcaption></figure><div id="fact" class="fact-card"><div class="eyebrow">Did you know?</div><p>Aurora is an orange giant. Its light has travelled for hundreds of years to reach us.</p><small><a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+20644" target="_blank" rel="noopener noreferrer">SIMBAD star catalogue</a> · <a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA Science · about stars</a></small></div><div class="private-note"><div class="eyebrow">A little reminder from your gift</div><p>“Whenever you look up, I hope this little light reminds you how much you mean to me.”</p><small>Example private message · never shared</small></div><div class="eyebrow" style="margin-top:18px">Share a little wonder</div><p>Show the people you love your star. Your personal message stays between you and the sender.</p><div id="share-actions"><button class="primary" id="story">Share to Stories</button><button id="share-link">Share my gift</button></div><p id="share-status" role="status"></p><div id="story-panel" hidden><img id="story-preview" alt="Public 9:16 story preview with the sky and star information"><div id="story-controls"><button id="story-send">Share image</button><a id="story-save" download="look-up-star-story.png">Save image</a></div><small>Choose Instagram Stories if available, or save and upload to Stories. Add mentions and a link sticker in Instagram.</small></div><p>The dedicated name is part of the LOOK UP! gift registry, separate from the star’s scientific catalogue designation. This preview shows an example record.</p></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("sky"),ctx=canvas.getContext("2d");
@@ -214,7 +217,7 @@ async function enable(){
  const result=await Promise.all([sensorPromise,gpsPromise]);locationData=result[1];$("start").disabled=false;$("live").disabled=false;
  motionAllowed=result[0];openIntro();
  if(locationData){setMode("live");pan=!motionAllowed;searchNotice=!motionAllowed?"Motion unavailable · use touch to search.":"";}
- else{setMode("hunt");pan=!motionAllowed;searchNotice="Location unavailable · virtual sky search.";}
+ else{setMode("hunt");pan=!motionAllowed;searchNotice="Location unavailable · explore the sky atlas.";}
 }
 function openIntro(){started=true;document.body.classList.add("started");$("intro").classList.add("hide");canvas.classList.remove("blurred");$("intro").setAttribute("aria-hidden","true");$("intro").inert=true;$("hud").hidden=false;$("bottom-gradient").hidden=false;$("experience-tools").hidden=false;}
 function isSearch(){return mode==="live"||mode==="hunt";}
@@ -244,7 +247,7 @@ function setMode(next){
    goal=next==="near"?{az:target[0],alt:target[1],fov:26}:{az:centre[0],alt:centre[1],fov:54};
  }
  mode=next;refreshScene();
- $("sky-mode").textContent=next==="live"?"REAL SKY · APPROXIMATE":next==="hunt"?"VIRTUAL SKY · SEARCH":"VIRTUAL SKY";
+ $("sky-mode").textContent=next==="live"?"LIVE SKY · APPROXIMATE":next==="hunt"?"SKY EXPLORATION":"YOUR STAR";
  $("sheet").hidden=true;
 }
 let typingSerial=0;
@@ -408,9 +411,9 @@ function makeStory(){
  textAt(c,"I received a star",540,1390,75,"#f7ead2","Georgia");
  textAt(c,"in the sky.",540,1474,75,"#f7ead2","Georgia");
  textAt(c,"AURORA  ·  ARIES",540,1565,34,"#dec695");
- textAt(c,"HIP 15549 · A symbolic dedication",540,1635,31,"#c9d2e4");
+ textAt(c,"HIP 15549 · LOOK UP! dedication",540,1635,31,"#c9d2e4");
  textAt(c,INSTAGRAM_HANDLE||"LOOKUPGIFT.COM",540,1740,32,"#dec695");
- textAt(c,"Public demonstration",540,1800,24,"#a7afbf");
+ textAt(c,"Gift preview",540,1800,24,"#a7afbf");
  out.toBlob(blob=>{
    storyBusy=false;if(!blob){$("share-status").textContent="Could not create image.";return;}
    if(storyUrl)URL.revokeObjectURL(storyUrl);
@@ -522,7 +525,7 @@ function render(now){
    const az=wrap(Math.atan2(basis.forward[0],basis.forward[1])*D+360)+360;
    const heading=(az%360+360)%360,alt=Math.asin(clamp(basis.forward[2],-1,1))*D;
    const dirs=["N","NE","E","SE","S","SW","W","NW"];
-   compass.textContent=(mode==="live"?dirs[Math.round(heading/45)%8]+" "+Math.round(heading)%360+"°":"Virtual angle "+Math.round(heading)%360+"°")+" · Tilt "+Math.round(alt)+"°";
+   compass.textContent=(mode==="live"?dirs[Math.round(heading/45)%8]+" "+Math.round(heading)%360+"°":"Sky angle "+Math.round(heading)%360+"°")+" · Tilt "+Math.round(alt)+"°";
    const starAlt=Math.asin(clamp(targetVec[2],-1,1))*D;
    // Guide to the constellation centre when it and the star are above the horizon; otherwise use the star direction.
    const constellationAlt=ari?Math.asin(clamp(ari.v[2],-1,1))*D:-90;
@@ -533,7 +536,7 @@ function render(now){
    const unavailable=mode==="live"&&starAlt<0;
    if(unavailable){
      alignedSince=0;$("virtual-search").hidden=false;
-     $("status").textContent="Your star is below the horizon right now. You can search for it in the virtual sky.";
+     $("status").textContent="Your star is below your horizon right now. Explore its position in the sky atlas.";
    }else if(!sensor&&!pan&&!drag){
      alignedSince=0;$("status").textContent="Waiting for compass · hold your phone upright, then slowly turn. Or use touch.";
    }else if(!found){
