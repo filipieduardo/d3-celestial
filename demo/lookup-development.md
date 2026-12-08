@@ -15,3 +15,15 @@ Development notes for an isolated, public demonstration using D3-Celestial. No c
 - Preserve D3-Celestial attribution and verify data/artwork licensing separately.
 
 The production server and private gift registry remain separate. This document does not deploy or modify the existing map demo.
+
+
+## Recipient journey and public sharing (production requirements)
+
+1. Recipient opens a private gift URL and sees a personalised welcome and the sender's complete gift message. The private link remains private and is not used for sharing.
+2. Recipient discovers their star via the guided search, then sees astronomical details, verified curiosities and the private message or an optional short excerpt of the same message.
+3. At the end of the closer-to-my-star zoom, the information sheet opens automatically. Dismissal allows the recipient to reopen it by tapping the star.
+4. A deliberate Share my gift action shows that the dedicated star name will be public, and opens the native sharing sheet (WhatsApp, Messenger, Instagram or other available apps), with a copy-link fallback. Generate a separate, revocable public link only with recipient approval. Never expose the private token or message in the URL, image, HTML, metadata, API response or analytics.
+5. The public page includes the dedicated name, verified astronomical details, curiosities, a demonstration of the experience, and a purchase CTA when checkout is implemented. No sender information, personal message, certificate, or private registration identifier.
+6. Stories export includes the dedicated name, public sky view, public facts and confirmed official Instagram handle. No private text or imagery. Native share or save-to-photos fallback; Instagram mentions and link stickers must be added by the user.
+
+The static public prototype uses the fictional dedicated name Aurora. It is not connected to any real recipient or registration. Individual secure public links, first-contact private message, and storefront checkout remain pending. Do not put customer data in this public fork.
