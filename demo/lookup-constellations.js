@@ -49,8 +49,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Andromeda_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(andromeda).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Andromeda produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (andromeda).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Ant": {
     "name": "Antlia",
@@ -101,8 +103,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/antlia",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Antlia produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (antlia).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Aps": {
     "name": "Apus",
@@ -153,8 +157,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/apus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Apus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (apus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Aqr": {
     "name": "Aquarius",
@@ -205,8 +211,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/aquarius",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Aquarius produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (aquarius).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Aql": {
     "name": "Aquila",
@@ -257,8 +265,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/aquila",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Aquila produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (aquila).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Ara": {
     "name": "Ara",
@@ -309,8 +319,14 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/arah",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Ara produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (ara).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab",
+      "aliases": [
+        "Ara (arah).jpg",
+        "Ara (Annotated) (ara-ann).jpg"
+      ]
+    },
+    "visualReview": "owner-approved"
   },
   "Ari": {
     "name": "Aries",
@@ -333,10 +349,12 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/aries",
       "verified": true,
       "candidateTitle": "File:Photo of the constellation Aries produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (aries).jpg",
-      "sourceLocated": true
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
     },
     "hd": 20644,
-    "starFact": "Aurora is an orange giant. Its light has travelled for hundreds of years to reach us."
+    "starFact": "Aurora is an orange giant. Its light has travelled for hundreds of years to reach us.",
+    "visualReview": "owner-approved"
   },
   "Aur": {
     "name": "Auriga",
@@ -387,8 +405,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/auriga",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Auriga produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (auriga).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Boo": {
     "name": "Boötes",
@@ -439,8 +459,14 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/bootes",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Boötes produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (bootes).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab",
+      "aliases": [
+        "Bootes",
+        "Boötes"
+      ]
+    },
+    "visualReview": "owner-approved"
   },
   "Cae": {
     "name": "Caelum",
@@ -491,8 +517,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/caelum",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Caelum produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (caelum).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cam": {
     "name": "Camelopardalis",
@@ -543,8 +571,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/camelopardalis",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Camelopardalis produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (camelopardalis).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cnc": {
     "name": "Cancer",
@@ -595,8 +625,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/cancer",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Cancer produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (cancer).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "CVn": {
     "name": "Canes Venatici",
@@ -647,8 +679,13 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/canes-venatici",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Canes Venatici produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (canes-venatici).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab",
+      "aliases": [
+        "Canes Venatici"
+      ]
+    },
+    "visualReview": "owner-approved"
   },
   "CMa": {
     "name": "Canis Major",
@@ -699,8 +736,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Canis_Major_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(canis-major).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Canis Major produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (canis-major).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "CMi": {
     "name": "Canis Minor",
@@ -751,8 +790,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/canis-minor",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Canis Minor produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (canis-minor).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cap": {
     "name": "Capricornus",
@@ -803,8 +844,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/capricornus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Capricornus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (capricornus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Car": {
     "name": "Carina",
@@ -855,8 +898,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/carina",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Carina produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (carina).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cas": {
     "name": "Cassiopeia",
@@ -907,8 +952,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/cassiopeia",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Cassiopeia produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (cassiopeia).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cen": {
     "name": "Centaurus",
@@ -959,8 +1006,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/centaurus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Centaurus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (centaurus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cep": {
     "name": "Cepheus",
@@ -1011,8 +1060,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/cepheus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Cepheus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (cepheus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cet": {
     "name": "Cetus",
@@ -1063,8 +1114,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/cetus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Cetus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (cetus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cha": {
     "name": "Chamaeleon",
@@ -1115,8 +1168,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/chamaeleon",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Chamaeleon produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (chamaeleon).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cir": {
     "name": "Circinus",
@@ -1167,8 +1222,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/circinus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Circinus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (circinus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Col": {
     "name": "Columba",
@@ -1219,8 +1276,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/columba",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Columba produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (columba).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Com": {
     "name": "Coma Berenices",
@@ -1271,8 +1330,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/coma-berenices",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Coma Berenices produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (coma-berenices).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "CrA": {
     "name": "Corona Austrina",
@@ -1323,8 +1384,13 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/corona-austrina",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Corona Austrina produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (corona-austrina).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab",
+      "aliases": [
+        "Corona Australis"
+      ]
+    },
+    "visualReview": "owner-approved"
   },
   "CrB": {
     "name": "Corona Borealis",
@@ -1375,8 +1441,13 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/corona-borealis",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Corona Borealis produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (corona-borealis).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab",
+      "aliases": [
+        "Corona Borealis"
+      ]
+    },
+    "visualReview": "owner-approved"
   },
   "Crv": {
     "name": "Corvus",
@@ -1427,8 +1498,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/corvus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Corvus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (corvus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Crt": {
     "name": "Crater",
@@ -1479,8 +1552,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/crater",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Crater produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (crater).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cru": {
     "name": "Crux",
@@ -1531,8 +1606,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Crux_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(crux).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Crux produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (crux).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Cyg": {
     "name": "Cygnus",
@@ -1583,8 +1660,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/cygnus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Cygnus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (cygnus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Del": {
     "name": "Delphinus",
@@ -1635,8 +1714,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/delphinus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Delphinus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (delphinus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Dor": {
     "name": "Dorado",
@@ -1687,8 +1768,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/dorado",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Dorado produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (dorado).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Dra": {
     "name": "Draco",
@@ -1739,8 +1822,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/draco",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Draco produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (draco).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Equ": {
     "name": "Equuleus",
@@ -1791,8 +1876,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/equuleus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Equuleus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (equuleus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Eri": {
     "name": "Eridanus",
@@ -1843,8 +1930,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/eridanus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Eridanus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (eridanus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "For": {
     "name": "Fornax",
@@ -1895,8 +1984,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/fornax",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Fornax produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (fornax).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Gem": {
     "name": "Gemini",
@@ -1947,8 +2038,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Gemini_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(gemini).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Gemini produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (gemini).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Gru": {
     "name": "Grus",
@@ -1999,8 +2092,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/grus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Grus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (grus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Her": {
     "name": "Hercules",
@@ -2051,8 +2146,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/hercules",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Hercules produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (hercules).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Hor": {
     "name": "Horologium",
@@ -2103,8 +2200,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/horologium",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Horologium produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (horologium).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Hya": {
     "name": "Hydra",
@@ -2155,8 +2254,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/hydra",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Hydra produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (hydra).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Hyi": {
     "name": "Hydrus",
@@ -2207,8 +2308,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/hydrus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Hydrus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (hydrus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Ind": {
     "name": "Indus",
@@ -2259,8 +2362,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/indus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Indus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (indus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Lac": {
     "name": "Lacerta",
@@ -2311,8 +2416,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/lacerta",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Lacerta produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (lacerta).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Leo": {
     "name": "Leo",
@@ -2363,8 +2470,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/leo",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Leo produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (leo).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "LMi": {
     "name": "Leo Minor",
@@ -2415,8 +2524,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Leo_Minor_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(leo-minor).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Leo Minor produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (leo-minor).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Lep": {
     "name": "Lepus",
@@ -2467,8 +2578,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/lepus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Lepus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (lepus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Lib": {
     "name": "Libra",
@@ -2519,8 +2632,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/libra",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Libra produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (libra).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Lup": {
     "name": "Lupus",
@@ -2571,8 +2686,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/lupus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Lupus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (lupus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Lyn": {
     "name": "Lynx",
@@ -2623,8 +2740,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/lynx",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Lynx produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (lynx).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Lyr": {
     "name": "Lyra",
@@ -2675,8 +2794,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/lyra",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Lyra produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (lyra).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Men": {
     "name": "Mensa",
@@ -2727,8 +2848,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/mensa",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Mensa produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (mensa).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Mic": {
     "name": "Microscopium",
@@ -2779,8 +2902,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/microscopium",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Microscopium produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (microscopium).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Mon": {
     "name": "Monoceros",
@@ -2831,8 +2956,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/monoceros",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Monoceros produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (monoceros).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Mus": {
     "name": "Musca",
@@ -2883,8 +3010,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/musca",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Musca produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (musca).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Nor": {
     "name": "Norma",
@@ -2935,8 +3064,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/norma",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Norma produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (norma).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Oct": {
     "name": "Octans",
@@ -2987,8 +3118,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/octans",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Octans produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (octans).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Oph": {
     "name": "Ophiuchus",
@@ -3039,8 +3172,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/ophiuchus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Ophiuchus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (ophiuchus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Ori": {
     "name": "Orion",
@@ -3091,8 +3226,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Orion_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(orion).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Orion produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (orion).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Pav": {
     "name": "Pavo",
@@ -3143,8 +3280,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/pavo",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Pavo produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (pavo).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Peg": {
     "name": "Pegasus",
@@ -3195,8 +3334,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/pegasus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Pegasus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (pegasus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Per": {
     "name": "Perseus",
@@ -3247,8 +3388,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/perseus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Perseus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (perseus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Phe": {
     "name": "Phoenix",
@@ -3299,8 +3442,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/phoenix",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Phoenix produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (phoenix).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Pic": {
     "name": "Pictor",
@@ -3351,8 +3496,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/pictor",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Pictor produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (pictor).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Psc": {
     "name": "Pisces",
@@ -3403,8 +3550,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/pisces",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Pisces produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (pisces).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "PsA": {
     "name": "Piscis Austrinus",
@@ -3455,8 +3604,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/piscis-austrinus",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Piscis Austrinus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (piscis-austrinus).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Pup": {
     "name": "Puppis",
@@ -3480,8 +3631,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/puppis",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Puppis produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (puppis).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Pyx": {
     "name": "Pyxis",
@@ -3532,8 +3685,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/pyxis",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Pyxis produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (pyxis).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Ret": {
     "name": "Reticulum",
@@ -3584,8 +3739,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/reticulum",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Reticulum produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (reticulum).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Sge": {
     "name": "Sagitta",
@@ -3636,8 +3793,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/sagitta",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Sagitta produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (sagitta).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Sgr": {
     "name": "Sagittarius",
@@ -3688,8 +3847,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/sagittarius",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Sagittarius produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (sagittarius).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Sco": {
     "name": "Scorpius",
@@ -3740,8 +3901,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Scorpius_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(scorpius).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Scorpius produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (scorpius).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Scl": {
     "name": "Sculptor",
@@ -3792,8 +3955,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/sculptor",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Sculptor produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (sculptor).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Sct": {
     "name": "Scutum",
@@ -3844,8 +4009,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Scutum_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(scutum).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Scutum produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (scutum).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Ser": {
     "name": "Serpens",
@@ -3866,11 +4033,16 @@ window.LOOKUP_CONSTELLATIONS = {
     },
     "photo": {
       "url": "https://noirlab.edu/public/media/archives/images/screen/serpens.jpg",
-      "source": "https://noirlab.edu/public/images/serpens",
+      "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Serpens_Cauda_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(serpens-cauda).jpg",
       "verified": false,
-      "candidateTitle": "File:Photo of the constellation Serpens produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (serpens).jpg",
-      "sourceLocated": false
-    }
+      "candidateTitle": "File:Photo of the constellation Serpens Cauda produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (serpens-cauda).jpg",
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab",
+      "aliases": [
+        "Photo of the constellation Serpens Cauda produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (serpens-cauda).jpg"
+      ]
+    },
+    "visualReview": "owner-approved"
   },
   "Sex": {
     "name": "Sextans",
@@ -3921,8 +4093,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/sextans",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Sextans produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (sextans).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Tau": {
     "name": "Taurus",
@@ -3973,8 +4147,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Taurus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(taurus).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Taurus produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (taurus).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Tel": {
     "name": "Telescopium",
@@ -4025,8 +4201,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/telescopium",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Telescopium produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (telescopium).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Tri": {
     "name": "Triangulum",
@@ -4077,8 +4255,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/triangulum",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Triangulum produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (triangulum).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "TrA": {
     "name": "Triangulum Australe",
@@ -4129,8 +4309,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/triangulum-australe",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Triangulum Australe produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (triangulum-australe).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Tuc": {
     "name": "Tucana",
@@ -4181,8 +4363,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/tucana",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Tucana produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (tucana).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "UMa": {
     "name": "Ursa Major",
@@ -4233,8 +4417,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://commons.wikimedia.org/wiki/File%3APhoto_of_the_constellation_Ursa_Major_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik%2C_a_German_astrophotographer_(ursa-major).jpg",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Ursa Major produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (ursa-major).jpg",
-      "sourceLocated": true
-    }
+      "sourceLocated": true,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "UMi": {
     "name": "Ursa Minor",
@@ -4285,8 +4471,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/ursa-minor",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Ursa Minor produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (ursa-minor).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Vel": {
     "name": "Vela",
@@ -4310,8 +4498,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/vela",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Vela produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (vela).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Vir": {
     "name": "Virgo",
@@ -4362,8 +4552,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/virgo",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Virgo produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (virgo).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Vol": {
     "name": "Volans",
@@ -4414,8 +4606,10 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/volans",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Volans produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (volans).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   },
   "Vul": {
     "name": "Vulpecula",
@@ -4466,7 +4660,9 @@ window.LOOKUP_CONSTELLATIONS = {
       "source": "https://noirlab.edu/public/images/vulpecula",
       "verified": false,
       "candidateTitle": "File:Photo of the constellation Vulpecula produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (vulpecula).jpg",
-      "sourceLocated": false
-    }
+      "sourceLocated": false,
+      "collection": "https://commons.wikimedia.org/wiki/Category:Images_of_constellations_by_NOIRLab"
+    },
+    "visualReview": "owner-approved"
   }
 };
