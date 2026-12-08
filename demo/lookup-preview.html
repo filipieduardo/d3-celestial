@@ -164,19 +164,65 @@ $("motion-toggle").onclick=async()=>{
  virtualAnchor=null;pan=false;alignedSince=0;searchNotice="";
 };
 let audio=null,audioGain=null,soundOn=false;
+let padInput=null,nextPadTime=0,padIndex=0;
+const padChords=[
+ [261.626,329.628,391.995,493.883,587.330],
+ [220.000,329.628,391.995,523.251,587.330],
+ [261.626,349.228,440.000,523.251,659.255],
+ [293.665,391.995,440.000,493.883,587.330]
+];
+function createCelestialPad(){
+ // Original evolving harmony; no low-frequency vibration or rhythmic pulsing.
+ padInput=audio.createGain();padInput.gain.value=.9;
+ const tone=audio.createBiquadFilter();tone.type="lowpass";tone.frequency.value=1700;tone.Q.value=.15;
+ padInput.connect(tone);
+ const dry=audio.createGain();dry.gain.value=.64;tone.connect(dry);dry.connect(audioGain);
+ const room=audio.createConvolver(),len=Math.floor(audio.sampleRate*3.6);
+ const impulse=audio.createBuffer(2,len,audio.sampleRate);
+ for(let channel=0;channel<2;channel++){
+   const data=impulse.getChannelData(channel);
+   let seed=7919+channel*104729;
+   for(let i=0;i<len;i++){
+     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+     const x=i/len;
+     data[i]=(seed/4294967296*2-1)*Math.pow(1-x,3.4)*Math.min(1,i/(audio.sampleRate*.025));
+   }
+ }
+ room.buffer=impulse;
+ const wet=audio.createGain();wet.gain.value=.85;tone.connect(room);room.connect(wet);wet.connect(audioGain);
+ // A rounded, flute-like timbre, with just a trace of upper harmonics.
+ const wave=audio.createPeriodicWave(new Float32Array(5),new Float32Array([0,1,.13,.045,.012]));
+ padInput.wave=wave;
+ nextPadTime=audio.currentTime+.08;
+}
+function scheduleCelestialPad(){
+ if(!audio||!padInput||!soundOn||audio.state!=="running"||document.hidden)return;
+ const now=audio.currentTime;
+ if(nextPadTime<now-.2)nextPadTime=now+.04;
+ if(nextPadTime>now+.45)return;
+ const chord=padChords[padIndex++%padChords.length],t=Math.max(now+.025,nextPadTime);
+ chord.forEach((hz,i)=>{
+   const osc=audio.createOscillator(),env=audio.createGain();
+   osc.setPeriodicWave(padInput.wave);osc.frequency.value=hz;
+   const start=t+i*.38,level=[.17,.10,.085,.065,.04][i];
+   env.gain.setValueAtTime(0,start);
+   env.gain.linearRampToValueAtTime(level,start+3.7);
+   env.gain.linearRampToValueAtTime(level*.85,start+7.2);
+   env.gain.linearRampToValueAtTime(0,start+14.5);
+   osc.connect(env);env.connect(padInput);
+   osc.start(start);osc.stop(start+14.55);
+   osc.onended=()=>{osc.disconnect();env.disconnect();};
+ });
+ nextPadTime=t+9.5;
+}
+
 async function toggleSound(){
  try{
  if(!audio){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Audio not supported");
    audio=new AC();audioGain=audio.createGain();audioGain.gain.value=0;audioGain.connect(audio.destination);
-   // Quiet original synthesized ambience: no recording, download or microphone.
-   const low=audio.createBiquadFilter();low.type="lowpass";low.frequency.value=480;low.Q.value=.35;low.connect(audioGain);
-   [110,164.81,220.5].forEach((hz,i)=>{
-     const osc=audio.createOscillator(),g=audio.createGain(),lfo=audio.createOscillator(),depth=audio.createGain();
-     osc.type="sine";osc.frequency.value=hz;g.gain.value=.16/(i+1);
-     lfo.frequency.value=.043+i*.017;depth.gain.value=.045/(i+1);
-     lfo.connect(depth);depth.connect(g.gain);osc.connect(g);g.connect(low);osc.start();lfo.start();
-   });
+   createCelestialPad();
+
  }
  if(audio.state!=="running")await audio.resume();
  soundOn=!soundOn;const t=audio.currentTime;
@@ -265,6 +311,7 @@ window.addEventListener("resize",resize);resize();
 // Perspective projection: camera at the centre of the celestial sphere.
 function render(now){
  frame=requestAnimationFrame(render);if(!W||!H)return;
+ scheduleCelestialPad();
  if(Date.now()-lastClock>2000&&ready)refreshScene();
  if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1){transition=0;if(openDetailsAfterZoom&&mode==="near"){openDetailsAfterZoom=false;$("sheet").hidden=false;}}}
  const physical=freshMotion();
