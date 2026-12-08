@@ -105,7 +105,13 @@ function render(now){
  if(Date.now()-lastClock>2000&&ready)refreshScene();
  if(transition){let t=reduced?1:clamp((now-transition)/1200,0,1),s=t*t*(3-2*t);view={az:from.az+wrap(goal.az-from.az)*s,alt:from.alt+(goal.alt-from.alt)*s,fov:from.fov+(goal.fov-from.fov)*s};art=artFrom+(artGoal-artFrom)*s;if(t===1)transition=0}
  let sensor=mode==="live"&&motion&&Date.now()-motionTime<2500&&!pan;
- const basis=sensor?motion:frameFor(view.az,view.alt);
+ // Ambient cinematic drift is a camera movement, not a change to star coordinates.
+ // In real-sky mode the camera follows the sensors and the actual sidereal calculation.
+ const phase=now/1000*2*Math.PI/28;
+ const amplitude=!reduced&&mode!=="live"?view.fov/48:0;
+ const driftAz=2.2*amplitude*Math.sin(phase);
+ const driftAlt=.45*amplitude*Math.sin(phase*.5);
+ const basis=sensor?motion:frameFor(view.az+driftAz,clamp(view.alt+driftAlt,-89.9,89.9));
  const scale=Math.min(W,H)/(2*Math.tan(view.fov*R/2));
  const cy=mode==="live"?H/2:H*.43;
  function project(v){
