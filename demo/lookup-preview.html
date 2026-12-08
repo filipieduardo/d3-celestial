@@ -178,7 +178,8 @@ for(const a of $("sheet").querySelectorAll('a[href*="simbad"]'))a.href="https://
 $("fact").querySelector("p").textContent=gift.starFact||gift.name+" is traditionally represented as "+gift.meaning.toLowerCase()+". Your star is a real point of light in this region of the sky.";
 const photo=$("sheet").querySelector(".constellation-photo img"),photoCaption=$("sheet").querySelector(".constellation-photo figcaption"),photoLabel=$("sheet").querySelector(".photo-label span");
 photo.alt="Night sky in "+gift.name;setText(".photo-label strong",gift.name);
-if(!isAries){photo.removeAttribute("src");photoCaption.querySelector("a").href=gift.photo.source;photoCaption.hidden=true;photoLabel.textContent="THE NIGHT SKY";photo.onload=()=>{photoCaption.hidden=false;};photo.onerror=()=>{photo.onerror=null;photo.hidden=true;$("constellation-chart").hidden=false;photoLabel.textContent="STAR ATLAS";photoCaption.hidden=true;};photo.src=gift.photo.url;}
+photo.removeAttribute("src");photoCaption.querySelector("a").href=gift.photo.source;photoCaption.hidden=true;photoLabel.textContent="THE NIGHT SKY";
+photo.onload=()=>{photoCaption.hidden=false;};photo.onerror=()=>{photo.onerror=null;photo.hidden=true;$("constellation-chart").hidden=false;photoLabel.textContent="STAR ATLAS";photoCaption.textContent="Catalogue-based sky chart · D3-Celestial / Olaf Frohn · not a photograph.";photoCaption.hidden=false;};photo.src=gift.photo.url;
 const credit=$("art-credit");if(!isAries){credit.hidden=false;credit.querySelector("a").href=gift.art.original;credit.querySelector(".art-shared").textContent=gift.art.shared?" · shared traditional figure":"";}
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+180)%360+360)%360-180;
@@ -264,7 +265,7 @@ function setMode(next){
    drag=null;
    if(next==="live"&&!lastAbsolute&&alphaOffset===null){motion=null;motionTime=0;}
    found=false;alignedSince=0;pan=!motionAllowed;searchNotice="";virtualAnchor=null;liveAnchor=null;manualRoll=0;
-   view={az:next==="hunt"?-35:0,alt:15,fov:65};
+   view={az:next==="hunt"?wrap(centre[0]-55):0,alt:next==="hunt"?clamp(centre[1]*.6,-55,55):15,fov:65};
    if(next==="live"&&motion&&Date.now()-motionTime<2500){
      view.az=Math.atan2(motion.forward[0],motion.forward[1])*D;
      view.alt=Math.asin(clamp(motion.forward[2],-1,1))*D;
