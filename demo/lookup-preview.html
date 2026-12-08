@@ -82,6 +82,21 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 #intro-audio{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:12;background:#0c1423c7;font-size:11px;padding:7px 12px;min-height:36px}
 #align-phone{font-size:11px}
 @media(prefers-reduced-motion:reduce){#gift-reveal,#gift-note,#start,#sheet,.type-ink{animation:none!important}}
+/* A living point of light, not a geometric emblem. */
+.living-star{width:min(220px,63vw);height:clamp(110px,21vh,158px);margin:-9px auto 15px;pointer-events:none}
+.living-star svg{width:100%;height:100%;overflow:visible;display:block}
+.living-star .star-halo,.living-star .star-rays,.living-star .star-heart{transform-origin:120px 85px}
+.living-star .star-halo{animation:gift-halo-breathe 7s ease-in-out infinite}
+.living-star .star-rays{animation:gift-rays-shimmer 6s ease-in-out infinite}
+.living-star .star-heart{animation:gift-heart-breathe 4.8s ease-in-out infinite}
+.living-star .star-dust{animation:gift-dust-twinkle 5s ease-in-out infinite;opacity:.35}
+.living-star .dust-b{animation-delay:-1.8s}.living-star .dust-c{animation-delay:-3.1s}.living-star .dust-d{animation-delay:-4.1s}
+@keyframes gift-halo-breathe{0%,100%{transform:scale(.92);opacity:.67}50%{transform:scale(1.13);opacity:1}}
+@keyframes gift-rays-shimmer{0%,100%{transform:scale(.91);opacity:.58}47%{transform:scale(1.08);opacity:.92}70%{transform:scale(1.02);opacity:.76}}
+@keyframes gift-heart-breathe{0%,100%{transform:scale(.95);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+@keyframes gift-dust-twinkle{0%,100%{opacity:.17}45%{opacity:.85}65%{opacity:.45}}
+@media(max-height:660px){.living-star{height:88px;width:155px;margin:-6px auto 9px}}
+@media(prefers-reduced-motion:reduce){.living-star *{animation:none!important}.living-star .star-halo{opacity:.85}}
 </style></head>
 <body>
 <canvas id="sky" class="blurred" aria-label="Interactive celestial map"></canvas>
@@ -90,7 +105,19 @@ button{font-family:var(--sans);min-height:44px;letter-spacing:.01em}
 <div id="intro"><button id="intro-audio" aria-pressed="true">Sound: on</button><div class="introinner">
 <div class="gift-brand">LOOK UP!</div>
 <div id="gift-cover">
-<svg class="gift-mark" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#ddc294" stroke-opacity=".45"/><circle cx="40" cy="40" r="25" fill="none" stroke="#ddc294" stroke-opacity=".25" stroke-dasharray="1 5"/><path d="M40 7 45 34 73 40 45 46 40 73 35 46 7 40 35 34Z" fill="#f1deb0"/><circle cx="40" cy="40" r="3" fill="#fff8e6"/></svg>
+<div class="living-star" aria-hidden="true">
+<svg viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="gift-aura"><stop stop-color="#fff1c8" stop-opacity=".38"/><stop offset=".19" stop-color="#f6d59c" stop-opacity=".22"/><stop offset=".48" stop-color="#d6ab70" stop-opacity=".10"/><stop offset="1" stop-color="#d6ab70" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gift-inner"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".12" stop-color="#fff8e7"/><stop offset=".3" stop-color="#ffe0a4" stop-opacity=".78"/><stop offset=".6" stop-color="#e9b973" stop-opacity=".18"/><stop offset="1" stop-color="#d5a564" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gift-ray"><stop stop-color="#fce3ab" stop-opacity="0"/><stop offset=".5" stop-color="#fff8e4" stop-opacity=".92"/><stop offset="1" stop-color="#fce3ab" stop-opacity="0"/></linearGradient>
+ <linearGradient id="gift-ray-vertical" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fce3ab" stop-opacity="0"/><stop offset=".5" stop-color="#fff8e4" stop-opacity=".92"/><stop offset="1" stop-color="#fce3ab" stop-opacity="0"/></linearGradient>
+</defs>
+<g class="star-halo"><circle cx="120" cy="85" r="80" fill="url(#gift-aura)"/><ellipse cx="120" cy="85" rx="66" ry="32" fill="url(#gift-aura)" transform="rotate(-14 120 85)"/></g>
+<g class="star-rays"><path d="M20 85 Q105 82 120 80 Q135 82 220 85 Q135 88 120 90 Q105 88 20 85Z" fill="url(#gift-ray)" opacity=".62"/><path d="M120 13 Q117 69 115 85 Q117 101 120 157 Q123 101 125 85 Q123 69 120 13Z" fill="url(#gift-ray-vertical)" opacity=".76"/><g transform="rotate(44 120 85)" opacity=".35"><path d="M79 85 Q112 83 120 82 Q128 83 161 85 Q128 87 120 88 Q112 87 79 85Z" fill="url(#gift-ray)"/></g><g transform="rotate(-44 120 85)" opacity=".27"><path d="M76 85 Q112 83 120 82 Q128 83 164 85 Q128 87 120 88 Q112 87 76 85Z" fill="url(#gift-ray)"/></g></g>
+<g class="star-heart"><circle cx="120" cy="85" r="29" fill="url(#gift-inner)"/><circle cx="120" cy="85" r="5.2" fill="#fffdf7"/><circle cx="120" cy="85" r="2.2" fill="#fff"/></g>
+<g fill="#f8e4b8"><circle class="star-dust dust-a" cx="62" cy="48" r="1.1"/><circle class="star-dust dust-b" cx="181" cy="40" r=".85"/><circle class="star-dust dust-c" cx="169" cy="122" r="1.2"/><circle class="star-dust dust-d" cx="48" cy="119" r=".7"/><circle class="star-dust dust-b" cx="94" cy="22" r=".75"/><circle class="star-dust dust-a" cx="203" cy="91" r=".65"/></g>
+</svg></div>
 <div class="gift-kicker">A gift, just for you</div><h1>There's something<br>up there <em class="gift-name">for you.</em></h1>
 <p>Someone was thinking of you and wanted to give you something a little different.</p>
 <button class="primary" id="open-gift">Open your gift <span aria-hidden="true">✧</span></button>
